@@ -20,7 +20,7 @@ U+21E5	⇥	\->|, \rightarrowbar	Rightwards Arrow to Bar	->|
 U+27F5	⟵	\<--, \longfrom, \longleftarrow	Long Leftwards Arrow	<--
 U+27F6	⟶	\-->, \longto, \longrightarrow	Long Rightwards Arrow	-->
 U+27F7	⟷	\<-->, \longleftrightarrow	Long Left Right Arrow	<-->
-U+27F8	⟸	\<==, \impliedby, \Longleftarrow	Long Leftwards Double Arrow	<==
+U+27F8	⟸	\<==, \impliedby, \converse, \Longleftarrow	Long Leftwards Double Arrow	<==
 U+27F9	⟹	\==>, \implies, \Longrightarrow	Long Rightwards Double Arrow	==>
 U+27FA	⟺	\<==>, \iff, \Longleftrightarrow	Long Left Right Double Arrow	<==>
 U+27FB	⟻	\<--|, \longmapsfrom	Long Leftwards Arrow From Bar	<--|
