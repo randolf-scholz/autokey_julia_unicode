@@ -1,6 +1,6 @@
 abbreviation.abbreviations = ["!details"]
 payload = '''
-<details><summary></summary>
+<details><summary>click to unfold</summary>
 
 ```
 

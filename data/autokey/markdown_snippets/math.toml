@@ -1,0 +1,6 @@
+abbreviation.abbreviations = ["!math"]
+payload = '''
+```math
+
+```
+'''
