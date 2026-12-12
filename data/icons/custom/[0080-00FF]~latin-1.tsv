@@ -12,7 +12,7 @@ U+00A9	©	\copyright, \:copyright:	Copyright Sign
 U+00AA	ª	\ordfeminine	Feminine Ordinal Indicator
 U+00AB	«	\guillemotleft	Left-Pointing Double Angle Quotation Mark
 U+00AC	¬	\neg, \negation	Not Sign
-U+00AE	®	\circledR, \:registered:	Registered Sign
+U+00AE	®	\registered, \textregistered, \:registered:	Registered Sign
 U+00AF	¯	\highminus	Macron
 U+00B0	°	\degree, \deg	Degree Sign
 U+00B1	±	\pm, \plusminus	Plus-Minus Sign
