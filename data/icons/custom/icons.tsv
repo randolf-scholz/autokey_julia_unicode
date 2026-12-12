@@ -1,14 +1,16 @@
 code_points	chars	tab_completions	unicode_name	base
-U+03B5	ε	\eps	Greek Small Letter Epsilon	e
 U+030A	̊	\ring	Combining Ring Above	°
 U+039C	Μ	\Mu	Greek Capital Letter Mu	M
 U+039D	Ν	\Nu	Greek Capital Letter Nu	N
 U+039F	Ο	\Omicron	Greek Capital Letter Omicron	O
+U+03B5	ε	\eps	Greek Small Letter Epsilon	e
 U+03BF	ο	\omicron	Greek Small Letter Omicron	o
-U+1AB2	᪲	\^oo, \^infty	Combining Infinity	
-U+21AF	↯	\downzigarrow, \contradiction	Downwards Zigzag Arrow	
+U+1AB2	᪲	\^oo, \^infty	Combining Infinity
+U+21AF	↯	\downzigarrow, \contradiction	Downwards Zigzag Arrow
 U+2206	∆	\increment, \inc	Increment	Δ
-U+2219	∙	\bullet	Bullet Operator	
+U+2219	∙	\bullet	Bullet Operator
+U+2227	∧	\and	Logical And
+U+2228	∨	\or	Logical Or
 U+2254	≔	\:=, \coloneq, \coloneqq	Colon Equals	=
 U+2255	≕	\=:, \eqcolon, \eqqcolon	Equals Colon	=
 U+2257	≗	\o=, \circeq	Ring Equal To	=
@@ -19,6 +21,8 @@ U+225C	≜	\del=, \deleq, \triangleq, \triangleeq	Delta Equal To	=
 U+225D	≝	\def=, \defeq, \eqdef	Equal to By Definition	=
 U+225E	≞	\m=, \measeq	Measured By	=
 U+225F	≟	\?=, \questeq	Questioned Equal To	=
+U+22C0	⋀	\bigand	N-Ary Logical And
+U+22C1	⋁	\bigor	N-Ary Logical Or
 U+2368	⍨	\:~	APL FUNCTIONAL SYMBOL TILDE DIAERESIS	~
 U+2551	║	\bignorm, \big|	Box Drawings Double Vertical	|
 U+27E6	⟦	\bb[, \[[	Mathematical Left White Square Bracket	[[
@@ -29,7 +33,7 @@ U+27EA	⟪	\bb<, \<<, \bblangle	Mathematical Left Double Angle Bracket	<<
 U+27EB	⟫	\bb>, \>>, \bbrangle	Mathematical Right Double Angle Bracket	>>
 U+29FA	⧺	\++	Double Plus	++
 U+29FB	⧻	\+++	Triple Plus	+++
-U+2AEB	⫫	\indep, \independence, \independent	Double Up Tack	
+U+2AEB	⫫	\indep, \independence, \independent	Double Up Tack
 U+2E28	⸨	\bb), \((, \bblparen	Left Double Parenthesis	((
 U+2E29	⸩	\bb(, \)), \bbrparen	Right Double Parenthesis	))
 U+1D78	ᵸ	\hermitian, \htp	Modifier Letter Cyrillic En	H
