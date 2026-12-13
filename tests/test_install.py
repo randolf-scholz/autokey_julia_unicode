@@ -482,19 +482,34 @@ class TestTargetValidation:
 
 
 @pytest.mark.parametrize(
-    ("flag", "verbose"), [("--build-only", False), ("--dry-run", True)]
+    ("flag", "verbosity"),
+    [
+        ("--build-only", None),
+        ("--dry-run", "-v"),
+        ("--build-only", "--verbose"),
+        ("--build-only", "--debug"),
+    ],
 )
-def test_build_only_needs_no_autokey_or_input(flag: str, *, verbose: bool) -> None:
+def test_build_only_needs_no_autokey_or_input(flag: str, verbosity: str | None) -> None:
     with (
-        temporary_project() as directory,
+        temporary_project(),
         redirect_stderr(StringIO()) as stderr,
         patch("sys.stdin", StringIO("")),
     ):
-        source = write_icons(directory / "collections/letters" / ICONS_FILENAME).parent
+        source = install.DATA_DIR / ICONS_DIR / "letters"
+        write_icons(source / "first.tsv", "U+0041\tA\t\\shared\tLetter A\n")
+        write_icons(
+            source / "last.tsv",
+            "\n"
+            "U+0041\tA\t\\dropped\tDuplicate A\n"
+            "U+0042\tB\t\\shared\tLetter B\n"
+            "U+0041, U+0042\tAB\t\\AB\tUnsupported glyph\n"
+            "U+0043\tC\t\tNo alias\n",
+        )
 
         # Empty stdin makes any unexpected prompt fail with EOFError.
         result = install.main(
-            [flag, *(["--verbose"] if verbose else []), str(source.parent)],
+            [flag, *([verbosity] if verbosity else []), str(source.parent)],
         )
         assert result == 0
 
@@ -505,12 +520,33 @@ def test_build_only_needs_no_autokey_or_input(flag: str, *, verbose: bool) -> No
         assert metadata["sendMode"] == "<ctrl>+v"
         assert not install.AUTOKEY_DIR.exists()
 
-        # The log retains debug details; console verbosity follows the CLI flag.
+        first = source.relative_to(install.PROJECT_DIR) / "first.tsv"
+        last = source.relative_to(install.PROJECT_DIR) / "last.tsv"
+        issues = (
+            (
+                f"Skipped: {last}:5: 'AB' (U+0041, U+0042) "
+                "is an unsupported character sequence."
+            ),
+            f"Skipped: {last}:6: 'C' (U+0043) has no abbreviations.",
+            (
+                f"Skipped duplicate character: {last}:3: 'A' (U+0041) with aliases "
+                f"\\dropped. Kept {first}:2 with aliases \\shared."
+            ),
+            (
+                f"Duplicate abbreviation: \\shared -> 'A' (U+0041) at {first}:2, "
+                f"'B' (U+0042) at {last}:4"
+            ),
+        )
+        console = stderr.getvalue()
         log = (build / install.LOG_FILENAME).read_text()
+        for issue in issues:
+            assert issue in log
+            assert (issue in console) == (verbosity is not None)
         assert "Registered" in log
         assert "Build complete" in log
-        assert "\033[" not in log + stderr.getvalue()
-        assert ("DEBUG:" in stderr.getvalue()) == verbose
+        assert "Build complete" in console
+        assert "\033[" not in log + console
+        assert ("DEBUG:" in console) == (verbosity == "--debug")
 
 
 def test_missing_autokey_directory_fails_before_build() -> None:

@@ -93,9 +93,12 @@ is logged for recovery.
 
 ### Logging
 
-Regular runs show file and collection summaries on the console. Individual
-skipped characters, duplicates, and generated files are logged at DEBUG level;
-use `--verbose` to show those details on the console too.
+Regular runs show file and collection summaries on the console. Use `-v` or
+`--verbose` to also see individual skipped characters and duplicate abbreviations
+with their TSV filenames and line numbers. For a skipped duplicate character, the
+message shows the retained definition and the abbreviations from both rows. For a
+duplicate abbreviation, it lists the generated phrases that share it. Use
+`--debug` for the full console trace, including every generated file.
 
 Each TSV produces one summary starting with its filename, for example:
 

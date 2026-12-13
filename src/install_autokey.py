@@ -101,8 +101,10 @@ def log_build_summary(
 
 
 @contextmanager
-def installation_logging(build_dir: Path, *, verbose: bool) -> Generator:
-    """Show summaries on stderr and retain all debug records in the build log."""
+def installation_logging(
+    build_dir: Path, *, verbose: bool = False, debug: bool = False
+) -> Generator[None]:
+    """Configure console verbosity and retain the full trace in the build log."""
     if build_dir.is_symlink():
         raise OSError(f"Build directory {build_dir} must not be a symlink.")
     build_dir.mkdir(parents=True, exist_ok=True)
@@ -116,7 +118,9 @@ def installation_logging(build_dir: Path, *, verbose: bool) -> Generator:
         logging.Formatter("%(asctime)s %(levelname)s: %(message)s")
     )
     console_handler = logging.StreamHandler()
-    console_handler.setLevel(logging.DEBUG if verbose else logging.INFO)
+    console_handler.setLevel(logging.DEBUG if debug else logging.INFO)
+    if not (verbose or debug):
+        console_handler.addFilter(lambda record: not getattr(record, "issue", False))
     console_handler.setFormatter(
         ConsoleFormatter(
             color=(
@@ -320,6 +324,7 @@ class UnprocessedSample(NamedTuple):
     char: str
     abbreviations: str
     description: str
+    source: str
 
     def __repr__(self) -> str:
         char, ucode, abbrevations = self.char, self.ucode, self.abbreviations
@@ -333,6 +338,7 @@ class UnicodeSample(NamedTuple):
     glyph: Glyph
     abbreviations: list[Abbreviation]
     description: str
+    source: str
 
     @property
     def name(self) -> str:
@@ -347,8 +353,12 @@ class UnicodeSample(NamedTuple):
 def load_icons(fname: str | Path, /) -> Iterator[UnprocessedSample]:
     """Yield unquoted TSV icons, reconstructing omitted chars from code points."""
     LOGGER.debug("Parsing %s", fname)
+    path = Path(fname)
+    display_path = (
+        path.relative_to(PROJECT_DIR) if path.is_relative_to(PROJECT_DIR) else path
+    )
 
-    with Path(fname).open(encoding="utf8", newline="") as tsv_file:
+    with path.open(encoding="utf8", newline="") as tsv_file:
         reader = csv.DictReader(
             tsv_file,
             delimiter="\t",
@@ -359,10 +369,11 @@ def load_icons(fname: str | Path, /) -> Iterator[UnprocessedSample]:
             raise ValueError(f"Missing columns in {fname}: {', '.join(missing_cols)}")
 
         for row in reader:
+            # The underlying reader counts physical lines, including blank lines.
+            line_number = reader.reader.line_num
             if missing_vals := [col.value for col in Header if row[col] is None]:
                 raise ValueError(
-                    f"Missing values in {fname} at line {reader.line_num}: "
-                    f"{missing_vals}"
+                    f"Missing values in {fname} at line {line_number}: {missing_vals}"
                 )
             chars = row[Header.CHARACTERS]
             if not chars:
@@ -373,13 +384,14 @@ def load_icons(fname: str | Path, /) -> Iterator[UnprocessedSample]:
                     )
                 except ValueError as error:
                     raise ValueError(
-                        f"{fname}:{reader.line_num}: invalid code_points: {error}"
+                        f"{fname}:{line_number}: invalid code_points: {error}"
                     ) from error
             yield UnprocessedSample(
                 ucode=row[Header.CODEPOINTS],
                 char=chars,
                 abbreviations=row[Header.ABBREVIATIONS],
                 description=row[Header.DESCRIPTION],
+                source=f"{display_path}:{line_number}",
             )
 
 
@@ -393,30 +405,40 @@ class ProcessedIcons(NamedTuple):
 def process_icons(fname: str | Path, /) -> ProcessedIcons:
     """Validate samples, skipping unsupported glyphs and missing abbreviations."""
     samples: list[UnicodeSample] = []
-    skipped: list[tuple[UnprocessedSample, str]] = []  # items
+    skipped = 0
 
     for item in load_icons(fname):
-        ucode, char, raw_abb, description = item
+        ucode, char, raw_abb, description, source = item
         parsed_ucodes = parse_codepoints(ucode)
+        glyph_ucodes = str_to_codepoints(char)
 
-        # guard against invalid character
         if not is_glyph(char):
-            LOGGER.debug("Invalid character: %s=%s", item.ucode, item.char)
-            reason = f"Invalid character {char!r}={str_to_codepoints(char)}"
-            skipped.append((item, reason))
+            LOGGER.info(
+                "Skipped: %s: %r (%s) is an unsupported character sequence.",
+                source,
+                char,
+                ", ".join(glyph_ucodes),
+                extra={"issue": True},
+            )
+            skipped += 1
             continue
 
-        try:  # guard against invalid abbreviation
+        if not raw_abb:
+            LOGGER.info(
+                "Skipped: %s: %r (%s) has no abbreviations.",
+                source,
+                char,
+                ", ".join(glyph_ucodes),
+                extra={"issue": True},
+            )
+            skipped += 1
+            continue
+
+        try:
             abbreviations = make_abbreviations(raw_abb)
         except ValueError as err:
             raise ValueError(f"Invalid abbreviation: {item}") from err
-        else:
-            if not abbreviations:
-                LOGGER.debug("No abbreviations: %s", item)
-                skipped.append((item, "No Abbreviations"))
-                continue
 
-        glyph_ucodes = str_to_codepoints(char)
         if parsed_ucodes != glyph_ucodes:
             raise ValueError(
                 f"{item}: Mismatch between ucode and glyph: "
@@ -428,16 +450,12 @@ def process_icons(fname: str | Path, /) -> ProcessedIcons:
             glyph=char,
             abbreviations=abbreviations,
             description=description,
+            source=source,
         )
         samples.append(sample)
 
-    # check skipped items
-    for item, reason in skipped:
-        LOGGER.debug("Skipped: %s, reason=%r", item, reason)
-    LOGGER.debug(
-        "Processed %s: %d accepted, %d skipped.", fname, len(samples), len(skipped)
-    )
-    return ProcessedIcons(samples, len(skipped))
+    LOGGER.debug("Processed %s: %d accepted, %d skipped.", fname, len(samples), skipped)
+    return ProcessedIcons(samples, skipped)
 
 
 def write_asset(
@@ -485,9 +503,9 @@ def build_phrases_from_tsv(
 
     LOGGER.debug("Building icons from %s in %s", source_dir, target_dir)
 
-    num_created = 0
-    all_abbreviations: dict[Abbreviation, list[Glyph]] = defaultdict(list)
-    skipped_duplicates: list[UnicodeSample] = []
+    registered: dict[str, UnicodeSample] = {}
+    all_abbreviations: dict[Abbreviation, list[UnicodeSample]] = defaultdict(list)
+    skipped_duplicates = 0
 
     # iterate over all .tsv files in the directory
     for filename in sorted(source_dir.glob("*.tsv")):
@@ -508,18 +526,27 @@ def build_phrases_from_tsv(
                 ),
                 duplicates=duplicates,
             ):
-                skipped_duplicates.append(sample)
+                skipped_duplicates += 1
                 file_duplicates += 1
-                LOGGER.debug(
-                    "Skipped duplicate character: %s (%s)", sample.glyph, sample.name
+                winner = registered[sample.name]
+                LOGGER.info(
+                    "Skipped duplicate character: %s: %r (%s) with aliases %s. "
+                    "Kept %s with aliases %s.",
+                    sample.source,
+                    sample.glyph,
+                    ", ".join(sample.ucode),
+                    ", ".join(abb.removesuffix(" ") for abb in sample.abbreviations),
+                    winner.source,
+                    ", ".join(abb.removesuffix(" ") for abb in winner.abbreviations),
+                    extra={"issue": True},
                 )
                 continue
 
             LOGGER.debug("Registered %s", sample)
-            num_created += 1
+            registered[sample.name] = sample
             file_created += 1
             for abb in sample.abbreviations:
-                all_abbreviations[abb].append(sample.glyph)
+                all_abbreviations[abb].append(sample)
 
         log_build_summary(
             filename,
@@ -530,15 +557,24 @@ def build_phrases_from_tsv(
 
     # check if all abbreviations are unique
     num_duplicates = 0
-    for abb, ucodes in all_abbreviations.items():
-        if len(ucodes) > 1:
-            LOGGER.debug("Duplicate abbreviation: %s -> %s", abb, ucodes)
+    for abbreviation, samples in all_abbreviations.items():
+        if len(samples) > 1:
+            definitions = ", ".join(
+                f"{sample.glyph!r} ({', '.join(sample.ucode)}) at {sample.source}"
+                for sample in samples
+            )
+            LOGGER.info(
+                "Duplicate abbreviation: %s -> %s",
+                abbreviation.removesuffix(" "),
+                definitions,
+                extra={"issue": True},
+            )
             num_duplicates += 1
     log_build_summary(
         source_dir,
-        num_created,
+        len(registered),
         unit="glyphs",
-        duplicates=len(skipped_duplicates),
+        duplicates=skipped_duplicates,
         duplicate_abbreviations=num_duplicates,
     )
 
@@ -801,7 +837,12 @@ def main(argv: Sequence[str] | None = None) -> int:
         "--verbose",
         "-v",
         action="store_true",
-        help="Increase verbosity.",
+        help="Show skipped characters and duplicate abbreviations with TSV locations.",
+    )
+    parser.add_argument(
+        "--debug",
+        action="store_true",
+        help="Show the full debug trace on the console.",
     )
     parser.add_argument(
         "--duplicates",
@@ -834,7 +875,7 @@ def main(argv: Sequence[str] | None = None) -> int:
         autokey_dir=AUTOKEY_DIR,
     )
 
-    with installation_logging(BUILD_DIR, verbose=args.verbose):
+    with installation_logging(BUILD_DIR, verbose=args.verbose, debug=args.debug):
         source_directories = [
             directory
             for root in args.paths
