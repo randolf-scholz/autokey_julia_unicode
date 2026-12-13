@@ -28,7 +28,7 @@ DATA_DIR: Final[Path] = PROJECT_DIR / "data"
 AUTOKEY_DIR: Final[Path] = Path.home() / ".config" / "autokey" / "data"
 DEFAULT_TARGET_DIR: Final[Path] = AUTOKEY_DIR / "julia_unicode"
 BUILD_DIR: Final[Path] = PROJECT_DIR / "build" / "autokey"
-ASSETS_DIR: Final[Path] = DATA_DIR / "autokey"
+ASSET_DIR: Final[Path] = DATA_DIR / "autokey"
 LOG_FILENAME: Final[str] = "install.log"
 
 
@@ -467,18 +467,20 @@ def write_asset(
     duplicates: Literal["error", "skip"] = "error",
 ) -> bool:
     """Write a payload/metadata pair, returning False for a skipped duplicate."""
+    destination.parent.mkdir(parents=True, exist_ok=True)
     metadata_path = destination.with_suffix(".json")
 
+    # check if either file exists already
     for path in (destination, metadata_path):
         if path.exists():
             if duplicates == "skip":
                 return False
             raise FileExistsError(f"File {path} already exists.")
 
-    destination.parent.mkdir(parents=True, exist_ok=True)
-    destination.write_bytes(payload)
     with metadata_path.open("w", encoding="utf8") as file:
         json.dump(metadata, file, indent=True)
+
+    destination.write_bytes(payload)
     LOGGER.debug("Wrote %s and %s", destination, metadata_path)
     return True
 
@@ -580,7 +582,12 @@ def build_phrases_from_tsv(
 
 
 def validate_metadata(metadata: JSON, source: Path) -> None:
-    """Require a description and abbreviation list, reporting the invalid field."""
+    """Validate required metadata and the optional installation flag."""
+    if not isinstance(metadata.get("manual_install", False), bool):
+        raise TypeError(
+            f"Invalid metadata in {source}: manual_install must be a boolean."
+        )
+
     if not isinstance(metadata.get("description"), str):
         raise TypeError(f"Invalid metadata in {source}: description must be a string.")
 
@@ -596,14 +603,12 @@ def validate_metadata(metadata: JSON, source: Path) -> None:
         )
 
 
-def build_phrases(source_dir: Path, build_dir: Path, *, send_mode: SendMode) -> None:
+def build_phrases(
+    source_dir: Path, build_dir: Path, *, template: JSON, send_mode: SendMode
+) -> None:
     """Build TOML phrase assets in a collection under build_dir."""
     build_dir = build_dir / source_dir.name
     build_dir.mkdir(parents=True)
-
-    template_file = source_dir.parent / "templates" / "phrase.json"
-    with template_file.open(encoding="utf8") as file:
-        template: JSON = json.load(file)
 
     LOGGER.debug("Building phrases in %s.", build_dir)
     num_created = 0
@@ -639,18 +644,20 @@ def _merge_dicts(template: JSON, updates: JSON) -> JSON:
     return merged
 
 
-def build_custom_scripts(source_dir: Path, build_dir: Path) -> None:
+def build_scripts(
+    source_dir: Path, build_dir: Path, *, template: JSON, recursive: bool = True
+) -> None:
     """Build Python scripts and TOML metadata overrides under build_dir."""
+    sources = sorted(source_dir.glob("**/*.toml" if recursive else "*.toml"))
+    if not recursive and not sources:
+        return
+
     build_dir = build_dir / source_dir.name
     build_dir.mkdir(parents=True)
 
-    template_file = source_dir.parent / "templates" / "script.json"
-    with template_file.open(encoding="utf8") as file:
-        template: JSON = json.load(file)
-
     LOGGER.debug("Building custom scripts in %s.", build_dir)
     num_created = 0
-    for source in sorted(source_dir.rglob("*.toml")):
+    for source in sources:
         if not source.with_suffix(".py").is_file():
             raise FileNotFoundError(f"Missing Python script for {source}.")
 
@@ -689,26 +696,40 @@ def build_assets(
     send_mode: SendMode,
     duplicates: Literal["error", "skip"],
     build_dir: Path = BUILD_DIR,
-    assets_dir: Path = ASSETS_DIR,
+    assets_dir: Path = ASSET_DIR,
 ) -> None:
     """Reset build_dir and build all assets without prompts or installation."""
     clear_build_assets(build_dir)
 
-    template_file = assets_dir / "templates" / "phrase.json"
-    with template_file.open(encoding="utf8") as file:
-        template: JSON = json.load(file)
+    # get templates
+    with (assets_dir / "templates" / "phrase.json").open(encoding="utf8") as file:
+        phrase_template: JSON = json.load(file)
+    with (assets_dir / "templates" / "script.json").open(encoding="utf8") as file:
+        script_template: JSON = json.load(file)
 
+    # build phrases
     for source in source_directories:
         build_phrases_from_tsv(
             source,
             build_dir,
-            template=template,
+            template=phrase_template,
             send_mode=send_mode,
             duplicates=duplicates,
         )
-    build_phrases(assets_dir / "latex_snippets", build_dir, send_mode=send_mode)
-    build_phrases(assets_dir / "special_chars", build_dir, send_mode=send_mode)
-    build_custom_scripts(assets_dir / "custom_scripts", build_dir)
+
+    # build phrases
+    for source in sorted((assets_dir / "phrases").iterdir()):
+        if source.is_dir():
+            build_phrases(
+                source, build_dir, template=phrase_template, send_mode=send_mode
+            )
+
+    # build scripts
+    scripts_dir = assets_dir / "scripts"
+    build_scripts(scripts_dir, build_dir, template=script_template, recursive=False)
+    for source in sorted(scripts_dir.iterdir()):
+        if source.is_dir():
+            build_scripts(source, build_dir, template=script_template)
 
 
 def validate_install_target(
@@ -732,6 +753,21 @@ def validate_install_target(
     return target_dir
 
 
+def _user_agrees_install(source: Path, build_dir: Path) -> bool:
+    """Ask whether to install an optional phrase and return whether to skip it."""
+    with source.with_suffix(".json").open(encoding="utf8") as file:
+        metadata: JSON = json.load(file)
+    if not metadata.get("manual_install", False):
+        return True
+
+    relative = source.relative_to(build_dir)
+    payload = source.read_text(encoding="utf8")
+    return query_choice(
+        f"Install phrase {relative.with_suffix('')} ({payload!r})?",
+        choices=[False, True],
+    )
+
+
 def install_build(target_dir: Path, build_dir: Path) -> None:
     """Select optional assets and replace the dedicated target with a staged build."""
     target_dir = validate_install_target(
@@ -744,14 +780,12 @@ def install_build(target_dir: Path, build_dir: Path) -> None:
         LOGGER.info("Installation cancelled; build retained in %s.", build_dir)
         return
 
-    skipped: list[Path] = []
-    for source in sorted((build_dir / "special_chars").rglob("*.txt")):
-        payload = source.read_text(encoding="utf8")
-        if not query_choice(
-            f"Install special character {source.stem} ({payload!r})?",
-            choices=[False, True],
-        ):
-            skipped.append(source.relative_to(build_dir))
+    # handle manual_install phrases
+    skipped = [
+        source.relative_to(build_dir)
+        for source in sorted(build_dir.rglob("*.txt"))
+        if not _user_agrees_install(source, build_dir)
+    ]
 
     # Stage on the target filesystem; the complete build remains available on failure.
     target_dir.parent.mkdir(parents=True, exist_ok=True)
@@ -899,7 +933,7 @@ def main(argv: Sequence[str] | None = None) -> int:
             send_mode=SendMode(send_mode),
             duplicates=args.duplicates,
             build_dir=BUILD_DIR,
-            assets_dir=ASSETS_DIR,
+            assets_dir=ASSET_DIR,
         )
 
         if args.build_only:

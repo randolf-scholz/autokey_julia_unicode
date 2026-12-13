@@ -55,7 +55,8 @@ version cannot be determined, it warns and continues.
 
 All AutoKey assets are generated under `build/autokey/` in the project root before installation
 begins. Previous generated assets are cleared at the start of each build; reserve this directory
-for disposable generated files and the installation log. Keep source files and installed collections outside this directory. Child symlinks
+for disposable generated files and the installation log. Keep source files and installed collections outside this
+directory. Child symlinks
 are removed without following them. Each builder creates a fresh collection directory and fails if
 its name is already in use. Icon collections use `build/autokey/<source-folder>/`.
 
@@ -74,17 +75,17 @@ the generated files:
 
 1. If the target exists, ask once whether to replace the entire directory and all
    its contents. Declining leaves the installation and complete build unchanged.
-2. Ask separately whether to install each special character, including `newline`
-   and `tabulator`. Each defaults to skipping; choose tabulator and skip newline
-   to install only the tab abbreviation.
-3. Copy the build to a temporary staging directory beside the target and omit
-   unselected special-character payloads and metadata from that copy.
+2. Ask separately whether to install each phrase marked `manual_install = true`.
+   Each defaults to skipping. The bundled `newline` and `tabulator` phrases
+   both use this setting.
+3. Copy the build to a temporary staging directory beside the target and remove
+   the payload and metadata for each declined phrase.
 4. Move the existing target aside, then put the staged installation in its place.
    If replacement fails, restore the previous target. On success, remove the old
    target and retain the complete build alongside `install.log`.
 
 All prompts happen before modifying the target. The complete build is retained
-after success, cancellation, or installation failure, including optional characters
+after success, cancellation, or installation failure, including optional phrases
 that were declined. It contains independent copies of all installed files and
 is cleared when the next build starts. A target symlink is replaced without
 deleting the directory it points to.
@@ -118,29 +119,55 @@ It is not copied into AutoKey's installation directory.
 
 ## Asset sources
 
+The installer discovers each immediate subdirectory of `data/autokey/phrases/`
+and `data/autokey/scripts/` as a collection. Scripts placed directly in
+`data/autokey/scripts/` form a collection named `scripts`. Each collection appears
+directly under `build/autokey/` and the installation directory. Collection names
+must be unique across phrase, script, and icon sources. Both builders use the
+shared JSON templates in `data/autokey/templates/`.
+
+Set `manual_install = true` in any phrase TOML file to prompt for that phrase
+during installation. The phrase template defaults this setting to `false`.
+Build-only runs generate all phrases without prompting. AutoKey ignores
+`manual_install` in the installed phrase metadata.
+
 ### LaTeX snippets
 
-LaTeX snippets are stored in `data/autokey/latex_snippets/*.toml`, with `abbreviation.abbreviations`
-and a literal multiline `payload`. The installer removes the payload and recursively merges the
-remaining overrides with `data/autokey/templates/phrase.json`, defaulting the description to the
-filename stem and applying the selected send mode. The template leaves `description`, `sendMode`,
-and `abbreviation.abbreviations` null until generation supplies them. The resulting `.txt` and
-`.json` files are built in `build/autokey/latex_snippets/`.
+LaTeX snippets are stored in `data/autokey/phrases/latex_snippets/*.toml`, with
+`abbreviation.abbreviations` and a literal multiline `payload`. The installer
+removes the payload and recursively merges the remaining overrides with
+`data/autokey/templates/phrase.json`, defaulting the description to the filename
+stem and applying the selected send mode. The template leaves `description`,
+`sendMode`, and `abbreviation.abbreviations` null until generation supplies them.
+The resulting `.txt` and `.json` files are built in `build/autokey/latex_snippets/`.
+
+### Markdown snippets
+
+Markdown snippets use the same TOML format in `data/autokey/phrases/markdown_snippets/`.
+The installer builds them in `build/autokey/markdown_snippets/` and includes
+the collection in every installation.
+
+### Custom phrases
+
+Custom phrases in `../data/autokey/phrases/identifiers` use the same TOML format.
+The installer builds them in `build/autokey/custom_phrases/` and includes them
+in every installation. Use `\:ascii_shrug:` followed by a space for the ASCII shrug.
 
 ### Special characters
 
-Special characters use the same TOML format in `data/autokey/special_chars/`. Their generated files
-are built in `build/autokey/special_chars/` with source filenames such as `tabulator.txt` and
-`newline.txt`. Both are always built. Installation asks about each individually
-and includes only the selected payload/metadata pairs.
+Special characters use the same TOML format in `data/autokey/phrases/special/`.
+Their generated files are built in `build/autokey/special/` with filenames
+such as `tabulator.txt` and `newline.txt`. Both are always built. Installation
+asks about each individually and includes only the selected payload/metadata pairs.
 
 ### Custom scripts
 
-Custom scripts keep their Python code in `data/autokey/custom_scripts/*.py`. Each corresponding
-`.toml` file contains only metadata overrides for `data/autokey/templates/script.json`. Nested
-dictionaries are merged recursively; lists and scalar values replace template defaults. The template
-leaves `description` and `abbreviation.abbreviations` null, so each script must supply them. The
-installer builds the Python and merged JSON files in `build/autokey/custom_scripts/`.
+Custom scripts keep their Python code in `data/autokey/scripts/` or in a named
+collection subdirectory. Each corresponding `.toml` file contains metadata overrides for
+`data/autokey/templates/script.json`. Nested dictionaries are merged recursively.
+Lists and scalar values replace template defaults. The template leaves `description`
+and `abbreviation.abbreviations` null, so each script must supply them. The installer
+builds the Python and merged JSON files in `build/autokey/<collection>/`.
 
 ## Build without installing
 
@@ -152,20 +179,20 @@ To build all AutoKey assets without changing an AutoKey installation, run:
 
 `--dry-run` is an alias for `--build-only`: both write the build files and skip installation of icons and bundled
 assets. AutoKey is not required for either option.
-Build-only runs do not prompt; when `--sendmode` is omitted, they use mode 0
-(`<ctrl>+v`). Ordinary installation prompts for a send mode when it is omitted.
+Build-only runs do not prompt; when `--sendmode` is omitted, they use mode 0 (`<ctrl>+v`). Ordinary installation prompts
+for a send mode when it is omitted.
 
 ## Refreshing source data
 
 The bundled tables can be installed without refreshing them. To update them,
 run these recipes from the repository root:
 
-| Command | Reads | Writes |
-| --- | --- | --- |
-| `just fetch-ucd --version 18` | A release from unicode.org | Upstream files in `third_party/ucd/` |
-| `just import-ucd` | Local files in `third_party/ucd/` | Block tables in `data/ucd/blocks/`, plus `data/ucd/blocks.tsv` and `data/ucd/unicode.tsv` |
-| `just import-julia` | The installed Julia's LaTeX and emoji completions, plus local UCD names | `data/icons/julia/icons-julia-<julia-version>.local.tsv` |
-| `just import-latex` | An installed TeX distribution with the LaTeX base and `unicode-math` sources | `data/latex/latex2e.tsv` |
+| Command                       | Reads                                                                        | Writes                                                                                    |
+|-------------------------------|------------------------------------------------------------------------------|-------------------------------------------------------------------------------------------|
+| `just fetch-ucd --version 18` | A release from unicode.org                                                   | Upstream files in `third_party/ucd/`                                                      |
+| `just import-ucd`             | Local files in `third_party/ucd/`                                            | Block tables in `data/ucd/blocks/`, plus `data/ucd/blocks.tsv` and `data/ucd/unicode.tsv` |
+| `just import-julia`           | The installed Julia's LaTeX and emoji completions, plus local UCD names      | `data/icons/julia/icons-julia-<julia-version>.local.tsv`                                  |
+| `just import-latex`           | An installed TeX distribution with the LaTeX base and `unicode-math` sources | `data/latex/latex2e.tsv`                                                                  |
 
 `fetch-ucd` downloads upstream files; the `import-*` recipes convert source data
 into this project's tables. Fetch the UCD before importing it or refreshing the

@@ -19,11 +19,13 @@ ICONS_DIR = Path("icons")
 JULIA_ICONS = ICONS_DIR / "julia"
 CUSTOM_ICONS = ICONS_DIR / "custom"
 LATEX_SNIPPETS = Path("latex_snippets")
+MARKDOWN_SNIPPETS = Path("markdown_snippets")
 CUSTOM_SCRIPTS = Path("custom_scripts")
-SPECIAL_CHARS = Path("special_chars")
+SPECIAL_CHARS = Path("special")
 SCRIPT_FILE = CUSTOM_SCRIPTS / "example.py"
 SCRIPT_METADATA = CUSTOM_SCRIPTS / "example.toml"
 SNIPPET_FILE = LATEX_SNIPPETS / "example.toml"
+MARKDOWN_SNIPPET = MARKDOWN_SNIPPETS / "python.toml"
 SCRIPT_CONTENT = b"print('synthetic script')\n"
 EXTENSION_NAME = install.DEFAULT_TARGET_DIR.name
 ICONS_FILENAME = "sample.tsv"
@@ -46,10 +48,16 @@ def snapshot(root: Path) -> dict[Path, bytes]:
 
 def write_assets(directory: Path) -> Path:
     """Write synthetic templates, snippets, and scripts for the installer."""
-    for collection in ("templates", LATEX_SNIPPETS, CUSTOM_SCRIPTS, SPECIAL_CHARS):
+    for collection in (
+        "templates",
+        "phrases" / LATEX_SNIPPETS,
+        "phrases" / MARKDOWN_SNIPPETS,
+        "scripts" / CUSTOM_SCRIPTS,
+        "phrases" / SPECIAL_CHARS,
+    ):
         (directory / collection).mkdir(parents=True)
     for name, kind in (("phrase", "phrase"), ("script", "script")):
-        template = {
+        template: install.JSON = {
             "type": kind,
             "description": None,
             "sendMode": None,
@@ -60,17 +68,22 @@ def write_assets(directory: Path) -> Path:
             },
             "filter": {"regex": None, "isRecursive": False},
         }
+        if kind == "phrase":
+            template["manual_install"] = False
         (directory / "templates" / f"{name}.json").write_text(json.dumps(template))
-    (directory / SNIPPET_FILE).write_text(
+    (directory / "phrases" / SNIPPET_FILE).write_text(
         'payload = "synthetic snippet\\n"\nabbreviation.abbreviations = ["!snippet"]\n'
     )
+    (directory / "phrases" / MARKDOWN_SNIPPET).write_text(
+        'payload = "```py\\n\\n```\\n"\nabbreviation.abbreviations = ["!py"]\n'
+    )
     for name, payload in (("newline", "\n"), ("tabulator", "\t")):
-        (directory / SPECIAL_CHARS / f"{name}.toml").write_text(
-            f"payload = {json.dumps(payload)}\n"
+        (directory / "phrases" / SPECIAL_CHARS / f"{name}.toml").write_text(
+            f"payload = {json.dumps(payload)}\nmanual_install = true\n"
             f'abbreviation.abbreviations = ["!{name}"]\n'
         )
-    (directory / SCRIPT_FILE).write_bytes(SCRIPT_CONTENT)
-    (directory / SCRIPT_METADATA).write_text(
+    (directory / "scripts" / SCRIPT_FILE).write_bytes(SCRIPT_CONTENT)
+    (directory / "scripts" / SCRIPT_METADATA).write_text(
         'description = "Synthetic script"\n'
         'abbreviation.abbreviations = ["!script"]\n'
         'filter.regex = "Script app"\n'
@@ -90,7 +103,7 @@ def temporary_project() -> Generator[Path]:
                 install,
                 PROJECT_DIR=project,
                 DATA_DIR=project / "tables",
-                ASSETS_DIR=write_assets(directory / "assets"),
+                ASSET_DIR=write_assets(directory / "assets"),
                 BUILD_DIR=project / "generated",
                 AUTOKEY_DIR=autokey,
                 DEFAULT_TARGET_DIR=autokey / EXTENSION_NAME,
@@ -116,7 +129,7 @@ def run_install(target: Path, answers: str) -> int:
 def test_phrase_overrides_preserve_payload() -> None:
     with temporary_project() as directory:
         # Replace the sample snippet with overrides for nested template fields.
-        source = install.ASSETS_DIR / LATEX_SNIPPETS.name
+        source = install.ASSET_DIR / "phrases" / LATEX_SNIPPETS
         shutil.rmtree(source)
         source.mkdir()
         (source / "custom.toml").write_text("""
@@ -129,6 +142,9 @@ def test_phrase_overrides_preserve_payload() -> None:
 
         install.build_phrases(
             source,
+            template=json.loads(
+                (install.ASSET_DIR / "templates/phrase.json").read_text()
+            ),
             send_mode=install.SendMode.SHIFT_INSERT,
             build_dir=directory,
         )
@@ -168,17 +184,27 @@ def test_phrase_overrides_preserve_payload() -> None:
             ),
             "description",
         ),
+        (
+            (
+                'payload = "text"\nmanual_install = "true"\n'
+                'abbreviation.abbreviations = ["!eq"]'
+            ),
+            "manual_install",
+        ),
     ],
 )
 def test_invalid_phrase_metadata_reports_source(contents: str, field: str) -> None:
     with temporary_project() as directory:
-        source = install.ASSETS_DIR / "phrases"
+        source = install.ASSET_DIR / "phrases/invalid"
         source.mkdir()
         config = source / "bad.toml"
         config.write_text(contents)
         with pytest.raises(TypeError) as error:
             install.build_phrases(
                 source,
+                template=json.loads(
+                    (install.ASSET_DIR / "templates/phrase.json").read_text()
+                ),
                 send_mode=install.SendMode.CTRL_V,
                 build_dir=directory,
             )
@@ -200,12 +226,17 @@ def test_script_payload_and_merged_metadata() -> None:
 
 def test_script_metadata_requires_description() -> None:
     with temporary_project() as directory:
-        (install.ASSETS_DIR / SCRIPT_METADATA).write_text(
+        scripts_dir = install.ASSET_DIR / "scripts"
+        (scripts_dir / SCRIPT_METADATA).write_text(
             "abbreviation.abbreviations = ['!script']"
         )
         with pytest.raises(TypeError, match="description"):
-            install.build_custom_scripts(
-                install.ASSETS_DIR / CUSTOM_SCRIPTS.name, build_dir=directory
+            install.build_scripts(
+                scripts_dir / CUSTOM_SCRIPTS,
+                build_dir=directory,
+                template=json.loads(
+                    (install.ASSET_DIR / "templates/script.json").read_text()
+                ),
             )
 
 
@@ -235,7 +266,7 @@ class TestIcons:
                 send_mode=install.SendMode.CTRL_V,
                 duplicates="skip",
                 build_dir=directory / "build",
-                assets_dir=install.ASSETS_DIR,
+                assets_dir=install.ASSET_DIR,
             )
 
             # Compare payload files; unsupported rows must not create replacements.
@@ -308,7 +339,7 @@ class TestIcons:
                     send_mode=install.SendMode.CTRL_V,
                     duplicates=policy,
                     build_dir=directory / "build",
-                    assets_dir=install.ASSETS_DIR,
+                    assets_dir=install.ASSET_DIR,
                 )
 
             if policy == "skip":
@@ -328,7 +359,7 @@ class TestIcons:
                     send_mode=install.SendMode.CTRL_V,
                     duplicates="skip",
                     build_dir=directory / "build",
-                    assets_dir=install.ASSETS_DIR,
+                    assets_dir=install.ASSET_DIR,
                 )
 
 
@@ -364,9 +395,49 @@ class TestInstallation:
             assert snapshot(target) == expected
             assert not (target / install.LOG_FILENAME).exists()
 
+            markdown = target / MARKDOWN_SNIPPET
+            assert markdown.with_suffix(".txt").read_bytes() == b"```py\n\n```\n"
+            metadata = json.loads(markdown.with_suffix(".json").read_text())
+            assert metadata["abbreviation"]["abbreviations"] == ["!py"]
+            assert metadata["sendMode"] == "<ctrl>+<shift>+v"
+
             # Editing the installed copy must not alter the retained build.
             (target / "letters/U+0041.txt").write_bytes(b"edited")
             assert snapshot(build) == before
+
+    def test_selects_optional_phrases_by_metadata(
+        self, capsys: pytest.CaptureFixture[str]
+    ) -> None:
+        with temporary_project() as directory:
+            phrases = install.ASSET_DIR / "phrases"
+            optional = phrases / "extra/nested/optional.toml"
+            optional.parent.mkdir(parents=True)
+            optional.write_text(
+                'payload = "optional"\nmanual_install = true\n'
+                'abbreviation.abbreviations = ["!optional"]\n'
+            )
+            (phrases / SPECIAL_CHARS / "automatic.toml").write_text(
+                'payload = "automatic"\nmanual_install = false\n'
+                'abbreviation.abbreviations = ["!automatic"]\n'
+            )
+            build = build_project()
+            target = directory / "installed"
+            assert run_install(target, "1\n\n\n") == 0
+
+            output = capsys.readouterr().out
+            assert "Install phrase extra/nested/optional" in output
+            assert "Install phrase special/automatic" not in output
+            optional_path = Path("extra/nested/optional")
+            installed_payload = target / optional_path.with_suffix(".txt")
+            assert installed_payload.read_text() == "optional"
+            assert (target / SPECIAL_CHARS / "automatic.txt").read_text() == "automatic"
+            metadata_path = optional_path.with_suffix(".json")
+            built_metadata = (build / metadata_path).read_bytes()
+            assert json.loads(built_metadata)["manual_install"] is True
+            assert (target / metadata_path).read_bytes() == built_metadata
+            for name in ("newline", "tabulator"):
+                assert not (target / SPECIAL_CHARS / f"{name}.txt").exists()
+                assert not (target / SPECIAL_CHARS / f"{name}.json").exists()
 
     def test_replacement_preserves_siblings(self) -> None:
         with temporary_project() as directory:
@@ -577,6 +648,13 @@ def test_default_sources_build_flat_collections() -> None:
         write_icons(icons / "additional/extra.tsv", "U+0044\tD\t\\D\tLetter D\n")
         (icons / "notes.md").write_text("Collection documentation")
 
+        phrases = install.ASSET_DIR / "phrases"
+        scripts = install.ASSET_DIR / "scripts"
+        shutil.copytree(phrases / MARKDOWN_SNIPPETS, phrases / "extra_phrases")
+        shutil.copytree(scripts / CUSTOM_SCRIPTS, scripts / "extra_scripts")
+        shutil.copyfile(scripts / SCRIPT_FILE, scripts / "root.py")
+        shutil.copyfile(scripts / SCRIPT_METADATA, scripts / "root.toml")
+
         # Default source paths must work from outside the project directory.
         with chdir(directory):
             assert install.main(["--build-only"]) == 0
@@ -588,8 +666,12 @@ def test_default_sources_build_flat_collections() -> None:
             CUSTOM_ICONS.name,
             "additional",
             LATEX_SNIPPETS.name,
+            MARKDOWN_SNIPPETS.name,
             SPECIAL_CHARS.name,
             CUSTOM_SCRIPTS.name,
+            "scripts",
+            "extra_phrases",
+            "extra_scripts",
         }
         actual_collections = {path.name for path in build.iterdir() if path.is_dir()}
         assert actual_collections == expected_collections
@@ -602,6 +684,13 @@ def test_default_sources_build_flat_collections() -> None:
         metadata = json.loads((build / CUSTOM_ICONS.name / "U+0042.json").read_text())
         assert metadata["abbreviation"]["abbreviations"] == ["\\B "]
         assert (build / "additional/U+0044.txt").read_bytes() == b"D"
+        assert (build / "extra_phrases/python.txt").read_bytes() == b"```py\n\n```\n"
+        assert (build / "extra_scripts/example.py").read_bytes() == SCRIPT_CONTENT
+        assert (build / "scripts/root.py").read_bytes() == SCRIPT_CONTENT
+        assert set((build / "scripts").iterdir()) == {
+            build / "scripts/root.py",
+            build / "scripts/root.json",
+        }
         assert not (build / EXTENSION_NAME).exists()
 
 
@@ -612,7 +701,7 @@ def test_build_error_preserves_target(capsys: pytest.CaptureFixture[str]) -> Non
         target = directory / "installed"
         target.mkdir()
         (target / "keep.txt").write_text("keep")
-        (install.ASSETS_DIR / SNIPPET_FILE).write_text("not valid TOML =")
+        (install.ASSET_DIR / "phrases" / SNIPPET_FILE).write_text("not valid TOML =")
 
         with pytest.raises(tomllib.TOMLDecodeError):
             install.main(
