@@ -1,0 +1,3 @@
+description = "INF (infinity)"
+abbreviation.abbreviations = ['\INF ', '\Inf ', '\inf ']
+payload = "𝙸𝚗𝚏"

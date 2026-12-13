@@ -1,0 +1,3 @@
+description = "NaT (Not a Time"
+abbreviation.abbreviations = ['\NAT ', '\NaT ', '\nat ']
+payload = "𝙽𝚊𝚃"
