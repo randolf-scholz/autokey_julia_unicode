@@ -17,5 +17,6 @@
     "sendMode": null,
     "showInTrayMenu": false,
     "type": "phrase",
-    "usageCount": 0
+    "usageCount": 0,
+    "manual_install": false
 }

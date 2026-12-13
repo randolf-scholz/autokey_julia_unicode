@@ -2,5 +2,5 @@ abbreviation.abbreviations = ["!$$"]
 payload = '''
 $$\begin{aligned}
 
-\end{algined}$$
+\end{aligned}$$
 '''
