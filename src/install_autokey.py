@@ -167,7 +167,7 @@ def check_autokey_version(search_path: str = os.defpath, /) -> None:
 
         try:
             # The executable comes from the system search path; arguments are fixed.
-            result = subprocess.run(  # noqa: S603
+            result = subprocess.run(  # ruff: ignore[S603]
                 [executable, "--version"],
                 capture_output=True,
                 text=True,
@@ -696,15 +696,21 @@ def build_assets(
     send_mode: SendMode,
     duplicates: Literal["error", "skip"],
     build_dir: Path = BUILD_DIR,
-    assets_dir: Path = ASSET_DIR,
+    asset_dir: Path = ASSET_DIR,
 ) -> None:
     """Reset build_dir and build all assets without prompts or installation."""
     clear_build_assets(build_dir)
+    template_dir = asset_dir / "templates"
+    phrases_dir = asset_dir / "phrases"
+    scripts_dir = asset_dir / "scripts"
+    assert template_dir.is_dir()
+    assert phrases_dir.is_dir()
+    assert scripts_dir.is_dir()
 
     # get templates
-    with (assets_dir / "templates" / "phrase.json").open(encoding="utf8") as file:
+    with (template_dir / "phrase.json").open(encoding="utf8") as file:
         phrase_template: JSON = json.load(file)
-    with (assets_dir / "templates" / "script.json").open(encoding="utf8") as file:
+    with (template_dir / "script.json").open(encoding="utf8") as file:
         script_template: JSON = json.load(file)
 
     # build phrases
@@ -718,14 +724,13 @@ def build_assets(
         )
 
     # build phrases
-    for source in sorted((assets_dir / "phrases").iterdir()):
+    for source in sorted(phrases_dir.iterdir()):
         if source.is_dir():
             build_phrases(
                 source, build_dir, template=phrase_template, send_mode=send_mode
             )
 
     # build scripts
-    scripts_dir = assets_dir / "scripts"
     build_scripts(scripts_dir, build_dir, template=script_template, recursive=False)
     for source in sorted(scripts_dir.iterdir()):
         if source.is_dir():
@@ -933,7 +938,7 @@ def main(argv: Sequence[str] | None = None) -> int:
             send_mode=SendMode(send_mode),
             duplicates=args.duplicates,
             build_dir=BUILD_DIR,
-            assets_dir=ASSET_DIR,
+            asset_dir=ASSET_DIR,
         )
 
         if args.build_only:

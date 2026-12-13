@@ -38,7 +38,7 @@ def download(url: str, *, timeout: float | None = TIMEOUT, **request_kwargs) -> 
     """Read a response body, raising on request errors or empty responses."""
     print(f"Downloading {url}", flush=True)
     # Fetching releases uses the fixed HTTPS Unicode host and validated versions.
-    with urlopen(url, timeout=timeout, **request_kwargs) as response:  # noqa: S310
+    with urlopen(url, timeout=timeout, **request_kwargs) as response:  # ruff: ignore[S310]
         data = response.read()
     if not data:
         raise ValueError(f"Empty response from {url}")

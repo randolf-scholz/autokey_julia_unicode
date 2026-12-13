@@ -266,7 +266,7 @@ class TestIcons:
                 send_mode=install.SendMode.CTRL_V,
                 duplicates="skip",
                 build_dir=directory / "build",
-                assets_dir=install.ASSET_DIR,
+                asset_dir=install.ASSET_DIR,
             )
 
             # Compare payload files; unsupported rows must not create replacements.
@@ -339,7 +339,7 @@ class TestIcons:
                     send_mode=install.SendMode.CTRL_V,
                     duplicates=policy,
                     build_dir=directory / "build",
-                    assets_dir=install.ASSET_DIR,
+                    asset_dir=install.ASSET_DIR,
                 )
 
             if policy == "skip":
@@ -359,7 +359,7 @@ class TestIcons:
                     send_mode=install.SendMode.CTRL_V,
                     duplicates="skip",
                     build_dir=directory / "build",
-                    assets_dir=install.ASSET_DIR,
+                    asset_dir=install.ASSET_DIR,
                 )
 
 
