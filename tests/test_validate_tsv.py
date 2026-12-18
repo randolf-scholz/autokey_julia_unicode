@@ -16,7 +16,7 @@ from src.validate_tsv import (
 )
 
 ICONS_FILENAME = "icons-julia.tsv"
-LATEX_SCHEMA = ROOT / "data/schemas/latex.toml"
+LATEX_SCHEMA = ROOT / "data/reference/latex/schema.toml"
 HEADER = "code_points\tchars\ttab_completions\tunicode_name\n"
 ROW = "U+0041\tA\t\\A\tLATIN CAPITAL LETTER A\n"
 

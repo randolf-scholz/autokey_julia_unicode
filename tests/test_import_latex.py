@@ -17,7 +17,7 @@ from src.import_latex import (
 from src.validate_tsv import validate_tsv
 
 ROOT = Path(__file__).resolve().parents[1]
-LATEX_SCHEMA = ROOT / "data/schemas/latex.toml"
+LATEX_SCHEMA = ROOT / "data/reference/latex/schema.toml"
 TEX_SOURCES = {
     "fontmath.ltx": r"""
         \DeclareMathSymbol{\testmath}{\mathord}{letters}{"00}
