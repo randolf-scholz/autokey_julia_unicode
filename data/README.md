@@ -1,28 +1,36 @@
 # Bundled data
 
-| Directory                 | Contents                                                   |
-|---------------------------|------------------------------------------------------------|
-| `autokey/`                | AutoKey phrase and script sources, plus metadata templates |
-| [icons/](icons/README.md) | Julia completions and custom AutoKey abbreviations         |
-| `ucd/`                    | Generated Unicode character and block reference tables     |
-| [latex/](latex/README.md) | LaTeX expressions mapped to Unicode sequences              |
-| `schemas/`                | Shared table schemas and their JSON schema definition      |
+| Directory                 | Contents                                                  |
+|---------------------------|-----------------------------------------------------------|
+| `snippets/`               | Shared TOML snippets for LaTeX, Markdown, and other text  |
+| `autokey/`                | AutoKey scripts and JSON metadata templates               |
+| `espanso/`                | Espanso match template and a directory for script helpers |
+| `scipts`                  | Experimental AutoKey subscript and superscript script     |
+| [icons/](icons/README.md) | Julia completions and custom Unicode abbreviations        |
+| `reference/`              | Generated Unicode and LaTeX reference tables              |
+| `schemas/`                | Shared JSON Schema for TSV format specifications          |
 
 The installer uses `icons/` as its default collection root. Each immediate
 subdirectory is one collection: `icons/julia/` contains Julia's tables, and
 `icons/custom` contains custom abbreviations. All immediate `*.tsv`
 files in a collection share an output directory and duplicate checks.
 
-AutoKey asset sources and templates live in `autokey/`. Scripts delivered to
-AutoKey are kept there with their TOML metadata. See the
-[asset source documentation](../docs/installation.md#asset-sources) for their formats.
+Shared snippets in `snippets/` use a `triggers` list and a `payload` string.
+Trigger strings are literal, including any trailing spaces. AutoKey scripts and
+their TOML metadata live in `autokey/scripts/`. Espanso regex matches can call
+helpers from `espanso/scripts/`.
+[AutoKey asset sources](../docs/installation.md#asset-sources) and
+[Espanso configuration](../docs/espanso.md)
 
-The UCD importer writes per-block tables to `ucd/blocks/`, a combined character
-table to `ucd/unicode.tsv`, and a block index to `ucd/blocks.tsv`. Original upstream
-files remain in [third_party/ucd/](../third_party/README.md#unicode-character-database).
+The UCD importer writes per-block tables to `reference/ucd/blocks/`, a combined
+`unicode.tsv`, and a `blocks.tsv` index. The LaTeX importer writes its mappings
+to `reference/latex/latex2e.tsv`. The upstream Unicode files live in
+`third_party/ucd/`.
+[UCD source and export details](../third_party/README.md#unicode-character-database) ·
+[LaTeX mappings](reference/latex/README.md)
 
-[schemas/icons.toml](schemas/icons.toml) defines the format shared by completion
-tables and UCD character tables. [schemas/latex.toml](schemas/latex.toml) defines
+[icons/schema.toml](icons/schema.toml) defines the format shared by completion
+tables and UCD character tables. [reference/latex/schema.toml](reference/latex/schema.toml) defines
 the LaTeX mapping format. Both reuse
-[schema-definition.json](schemas/schema-definition.json) to validate the schema
+[tsv-format.schema.json](schemas/tsv-format.schema.json) to validate the schema
 files themselves.
