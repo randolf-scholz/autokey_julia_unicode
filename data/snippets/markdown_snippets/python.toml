@@ -1,0 +1,6 @@
+triggers = ["!py"]
+payload = '''
+```py
+
+```
+'''

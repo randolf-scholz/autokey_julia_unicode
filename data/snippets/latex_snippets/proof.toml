@@ -1,0 +1,7 @@
+triggers = ["!proof"]
+payload = '''
+
+\begin{proof}
+
+\end{proof}
+'''

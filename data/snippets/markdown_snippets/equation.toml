@@ -1,0 +1,6 @@
+triggers = ["!$$"]
+payload = '''
+$$\begin{aligned}
+
+\end{aligned}$$
+'''

@@ -1,3 +1,0 @@
-description = "Not a Number"
-abbreviation.abbreviations = ['\NAN ', '\NaN ', '\nan ']
-payload = "𝙽𝚊𝙽"

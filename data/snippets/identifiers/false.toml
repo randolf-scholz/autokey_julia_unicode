@@ -1,0 +1,3 @@
+description = "False"
+triggers = ['\FALSE ', '\False ', '\false ']
+payload = "𝙵𝚊𝚕𝚜𝚎"

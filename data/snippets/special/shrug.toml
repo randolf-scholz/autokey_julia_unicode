@@ -1,0 +1,3 @@
+description = "Ascii Shrug Emoji"
+triggers = ['\shrug ']
+payload = '`¯\_(ツ)_/¯`'

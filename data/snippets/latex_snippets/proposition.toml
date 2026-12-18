@@ -1,0 +1,6 @@
+triggers = ["!prop"]
+payload = '''
+\begin{proposition}[title]\label{thm:label}
+
+\end{proposition}
+'''

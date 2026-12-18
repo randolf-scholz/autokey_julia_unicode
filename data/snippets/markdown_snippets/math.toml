@@ -1,0 +1,6 @@
+triggers = ["!math"]
+payload = '''
+```math
+
+```
+'''

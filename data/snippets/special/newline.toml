@@ -1,0 +1,3 @@
+triggers = ['\n ']
+manual_install = true
+payload = "\n"

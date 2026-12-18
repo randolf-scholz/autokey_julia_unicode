@@ -21,6 +21,11 @@ To try the [match template](../data/espanso/matches.yml), copy it to
 trigger and is consumed during expansion. Type `!eq` to insert a LaTeX `align`
 environment immediately, with the cursor positioned inside it.
 
+Python helpers invoked by regex matches belong in `data/espanso/scripts/`.
+Espanso can pass named regex captures to a helper and use its standard output
+as the replacement. [Script directory](../data/espanso/scripts/README.md),
+[Espanso regex arguments](https://espanso.org/docs/matches/regex-triggers/#arguments)
+
 ## Espanso Hub package coverage
 
 Three packages cover broad sets of Unicode math symbols and use different

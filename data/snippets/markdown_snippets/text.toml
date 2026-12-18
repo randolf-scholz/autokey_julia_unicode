@@ -1,0 +1,6 @@
+triggers = ["!text"]
+payload = '''
+```text
+
+```
+'''

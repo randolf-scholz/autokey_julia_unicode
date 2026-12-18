@@ -1,0 +1,10 @@
+triggers = ["!details"]
+payload = '''
+<details><summary>click to unfold</summary>
+
+```
+
+```
+
+</details>
+'''

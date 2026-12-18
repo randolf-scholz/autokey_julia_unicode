@@ -1,7 +1,7 @@
 # Unicode Icons
 
 The tab-separated value (TSV) files in this directory define Unicode replacement
-text and completion abbreviations for AutoKey. See the
+text and completion abbreviations. See the
 [project installation instructions](../../README.md#installation) to install the
 bundled tables, or [Contributing](../../CONTRIBUTING.md) for development setup and tests.
 

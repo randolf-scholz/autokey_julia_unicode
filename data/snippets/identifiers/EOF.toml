@@ -1,0 +1,3 @@
+description = "EOF (End Of File)"
+triggers = ['\EOF ', '\eof ']
+payload = "𝙴𝙾𝙵"

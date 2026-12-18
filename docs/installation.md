@@ -119,7 +119,7 @@ It is not copied into AutoKey's installation directory.
 
 ## Asset sources
 
-The installer discovers each immediate subdirectory of `data/autokey/phrases/`
+The installer discovers each immediate subdirectory of `data/snippets/`
 and `data/autokey/scripts/` as a collection. Scripts placed directly in
 `data/autokey/scripts/` form a collection named `scripts`. Each collection appears
 directly under `build/autokey/` and the installation directory. Collection names
@@ -133,9 +133,10 @@ Build-only runs generate all phrases without prompting. AutoKey ignores
 
 ### LaTeX snippets
 
-LaTeX snippets are stored in `data/autokey/phrases/latex_snippets/*.toml`, with
-`abbreviation.abbreviations` and a literal multiline `payload`. The installer
-removes the payload and recursively merges the remaining overrides with
+LaTeX snippets are stored in `data/snippets/latex_snippets/*.toml`, with a
+`triggers` list and a literal multiline `payload`. The installer writes the
+payload to text and maps the literal triggers to `abbreviation.abbreviations`
+in the generated AutoKey metadata. It recursively merges metadata overrides with
 `data/autokey/templates/phrase.json`, defaulting the description to the filename
 stem and applying the selected send mode. The template leaves `description`,
 `sendMode`, and `abbreviation.abbreviations` null until generation supplies them.
@@ -143,22 +144,23 @@ The resulting `.txt` and `.json` files are built in `build/autokey/latex_snippet
 
 ### Markdown snippets
 
-Markdown snippets use the same TOML format in `data/autokey/phrases/markdown_snippets/`.
+Markdown snippets use the same TOML format in `data/snippets/markdown_snippets/`.
 The installer builds them in `build/autokey/markdown_snippets/` and includes
 the collection in every installation.
 
 ### Custom phrases
 
-Custom phrases in `../data/autokey/phrases/identifiers` use the same TOML format.
-The installer builds them in `build/autokey/custom_phrases/` and includes them
-in every installation. Use `\:ascii_shrug:` followed by a space for the ASCII shrug.
+Custom identifiers in `data/snippets/identifiers/` use the same TOML format.
+The installer builds them in `build/autokey/identifiers/` and includes them
+in every installation.
 
 ### Special characters
 
-Special characters use the same TOML format in `data/autokey/phrases/special/`.
+Special characters use the same TOML format in `data/snippets/special/`.
 Their generated files are built in `build/autokey/special/` with filenames
 such as `tabulator.txt` and `newline.txt`. Both are always built. Installation
 asks about each individually and includes only the selected payload/metadata pairs.
+Type `\shrug` followed by Space for the ASCII shrug.
 
 ### Custom scripts
 

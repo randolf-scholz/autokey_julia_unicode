@@ -1,0 +1,8 @@
+triggers = ["!enum"]
+payload = '''
+%
+\begin{enumerate}
+	\item
+\end{enumerate}
+%
+'''
