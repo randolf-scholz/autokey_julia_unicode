@@ -1,2 +1,2 @@
 description = "subscripts"
-abbreviation.abbreviations = ['\^{', '\_{']
+triggers = ['\^{', '\_{']
