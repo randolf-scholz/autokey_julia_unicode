@@ -34,14 +34,14 @@ overwrites their local copies only after all downloads and checks succeed:
 The license URL provides the current Unicode license, independently of the data
 release. The four UCD files retain their upstream contents and filenames.
 
-Generate the block tables in `data/ucd/blocks/` from the imported data with:
+Generate the block tables in `data/reference/ucd/blocks/` from the imported data with:
 
 ```sh
 python src/import_ucd.py
 ```
 
 This standard-library importer writes one TSV per block using the columns and
-order in `data/schemas/icons.toml`: `code_points`, `chars`, `tab_completions`,
+order in `data/icons/schema.toml`: `code_points`, `chars`, `tab_completions`,
 and `unicode_name`. Completion aliases are empty.
 Unicode names retain their exact uppercase spelling. Characters without a formal
 name use the first alias in `NameAliases.txt`; missing names and aliases are errors.
@@ -50,10 +50,10 @@ are skipped to keep the symbol tables compact. Explicit mathematical symbols
 remain included. Surrogate symbols are omitted so every output file is valid
 UTF-8; blocks with no retained characters contain only the header.
 
-`data/ucd/blocks.tsv` lists each block's inclusive hexadecimal `block_start` and
-`block_end` (without `U+`) and its `block_name`. `data/ucd/unicode.tsv` concatenates
-all block rows in code point order under a single schema header. Obsolete block
-TSVs are removed when regenerating the directory. Use `--source-dir` and
+In `data/reference/ucd/`, `blocks.tsv` lists each block's inclusive hexadecimal
+`block_start` and `block_end` (without `U+`) and its `block_name`. `unicode.tsv`
+concatenates all block rows in code point order under a single schema header.
+Regeneration removes obsolete block TSVs. Use `--source-dir` and
 `--output-dir` to select other input and block output directories; the two
 summary TSVs are written to the block directory's parent.
 

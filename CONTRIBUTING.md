@@ -73,7 +73,7 @@ uv run ruff format src tests
 Check the project configuration and table schemas with:
 
 ```sh
-uv run tombi lint --offline pyproject.toml data/schemas/icons.toml data/schemas/latex.toml
+uv run tombi lint --offline pyproject.toml data/icons/schema.toml data/reference/latex/schema.toml
 ```
 
 Use `prek run --all-files` for the complete set of checks, including Markdown.
@@ -133,7 +133,7 @@ See the [bundled data overview](data/README.md) for the directory layout and sha
 schemas, and the [icon documentation](data/icons/README.md) for collections, the TSV format,
 and validation commands. The [technical installation guide](docs/installation.md)
 describes the installer and data refresh recipes; [third-party notes](third_party/README.md) document
-upstream sources, and [LaTeX mapping notes](data/latex/README.md) describe mapping
+upstream sources, and [LaTeX mapping notes](data/reference/latex/README.md) describe mapping
 coverage and provenance.
 
 Keep documentation in the root or dataset READMEs instead of adding
