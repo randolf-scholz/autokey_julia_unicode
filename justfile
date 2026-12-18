@@ -13,6 +13,16 @@ install *args:
     fi
     exec "$python" src/install_autokey.py "$@"
 
+[doc("Build Espanso match files without installing them.")]
+build-espanso:
+    #!/usr/bin/env bash
+    set -euo pipefail
+    python="${PYTHON:-python3}"
+    if [[ -z "${PYTHON:-}" && -x .venv/bin/python ]]; then
+        python=.venv/bin/python
+    fi
+    exec "$python" src/build_espanso.py
+
 [doc("Import the running Julia version's Unicode completions.")]
 [positional-arguments]
 import-julia *args:

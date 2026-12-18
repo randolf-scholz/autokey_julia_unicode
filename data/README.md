@@ -4,7 +4,7 @@
 |---------------------------|-----------------------------------------------------------|
 | `snippets/`               | Shared TOML snippets for LaTeX, Markdown, and other text  |
 | `autokey/`                | AutoKey scripts and JSON metadata templates               |
-| `espanso/`                | Espanso match template and a directory for script helpers |
+| `espanso/`                | Espanso script helpers                                    |
 | `scipts`                  | Experimental AutoKey subscript and superscript script     |
 | [icons/](icons/README.md) | Julia completions and custom Unicode abbreviations        |
 | `reference/`              | Generated Unicode and LaTeX reference tables              |
