@@ -126,6 +126,11 @@ directly under `build/autokey/` and the installation directory. Collection names
 must be unique across phrase, script, and icon sources. Both builders use the
 shared JSON templates in `data/autokey/templates/`.
 
+Each shared TOML snippet has a `triggers` list and a `payload` string, with
+optional `description` and `manual_install` fields. The Tombi configuration in
+`pyproject.toml` applies the schema to TOML files anywhere under `data/snippets/`.
+[Shared snippet schema](../data/snippets/schema.json)
+
 Set `manual_install = true` in any phrase TOML file to prompt for that phrase
 during installation. The phrase template defaults this setting to `false`.
 Build-only runs generate all phrases without prompting. AutoKey ignores
@@ -192,9 +197,9 @@ run these recipes from the repository root:
 | Command                       | Reads                                                                        | Writes                                                                                    |
 |-------------------------------|------------------------------------------------------------------------------|-------------------------------------------------------------------------------------------|
 | `just fetch-ucd --version 18` | A release from unicode.org                                                   | Upstream files in `third_party/ucd/`                                                      |
-| `just import-ucd`             | Local files in `third_party/ucd/`                                            | Block tables in `data/ucd/blocks/`, plus `data/ucd/blocks.tsv` and `data/ucd/unicode.tsv` |
+| `just import-ucd`             | Local files in `third_party/ucd/`                                            | `data/reference/ucd/` with `blocks/`, `blocks.tsv`, and `unicode.tsv`                       |
 | `just import-julia`           | The installed Julia's LaTeX and emoji completions, plus local UCD names      | `data/icons/julia/icons-julia-<julia-version>.local.tsv`                                  |
-| `just import-latex`           | An installed TeX distribution with the LaTeX base and `unicode-math` sources | `data/latex/latex2e.tsv`                                                                  |
+| `just import-latex`           | An installed TeX distribution with the LaTeX base and `unicode-math` sources | `data/reference/latex/latex2e.tsv`                                                        |
 
 `fetch-ucd` downloads upstream files; the `import-*` recipes convert source data
 into this project's tables. Fetch the UCD before importing it or refreshing the
@@ -203,13 +208,13 @@ Julia tables when updating Unicode data. `fetch-ucd` also accepts `--version lat
 Each recipe forwards arguments to its matching script in `src/`, for example
 `just import-latex --output /tmp/latex2e.tsv`. The Python recipes use the same
 interpreter selection as `just install`. See the [UCD notes](../third_party/README.md),
-[Julia table notes](../data/icons/README.md#julia-unicode-icons), and [LaTeX mapping notes](../data/latex/README.md)
+[Julia table notes](../data/icons/README.md#julia-unicode-icons), and [LaTeX mapping notes](../data/reference/latex/README.md)
 for details.
 
 ## Validation and tests
 
 Run all tests with `just test`, or select files with a quoted filename glob such
-as `just test 'test_import_*'`. Validate the icon tables with
-`just validate data/icons` to check all nested TSVs (default schema: `data/schemas/icons.toml`).
+as `just test 'test_import_*'`. The command `just validate data/icons` checks
+all nested TSVs using [the icon schema](../data/icons/schema.toml) by default.
 
 See [Contributing](../CONTRIBUTING.md) for development environment setup and the full test workflow.

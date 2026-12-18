@@ -24,7 +24,7 @@ from pathlib import Path
 from typing import Any, Literal
 
 ROOT = Path(__file__).resolve().parents[1]
-SCHEMA_PATH = ROOT / "data" / "schemas" / "icons.toml"
+SCHEMA_PATH = ROOT / "data" / "icons" / "schema.toml"
 UNICODE_TSV = ROOT / "data" / "reference" / "ucd" / "unicode.tsv"
 
 

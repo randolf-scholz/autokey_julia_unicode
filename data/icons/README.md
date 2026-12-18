@@ -18,7 +18,7 @@ duplicates across those tables. Julia and custom collections are independent.
 
 ## Icon TSV format
 
-The shared [icon TSV schema](../schemas/icons.toml) defines the columns and
+The shared [icon TSV schema](schema.toml) defines the columns and
 serialization rules for completion tables and UCD character tables.
 
 | Column            | Meaning                                                                       |

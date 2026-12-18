@@ -24,7 +24,7 @@ from typing import NamedTuple
 PROJECT_DIR = Path(__file__).resolve().parents[1]
 UCD_DIR = PROJECT_DIR / "third_party" / "ucd"
 ICON_DIR = PROJECT_DIR / "data" / "reference" / "ucd" / "blocks"
-SCHEMA_PATH = PROJECT_DIR / "data" / "schemas" / "icons.toml"
+SCHEMA_PATH = PROJECT_DIR / "data" / "icons" / "schema.toml"
 EXCLUDED_CHARS = frozenset("\t\r\n")
 UNICODE_DATA_FIELD_COUNT = 15
 MAX_CODE_POINT = 0x10FFFF

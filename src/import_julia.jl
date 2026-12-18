@@ -6,7 +6,7 @@ const PROJECT_DIR = normpath(joinpath(@__DIR__, ".."))
 const DATA_DIR = joinpath(PROJECT_DIR, "data")
 
 const UNICODE_DATA = joinpath(PROJECT_DIR, "third_party", "ucd", "UnicodeData.txt")
-const SCHEMA_PATH = joinpath(DATA_DIR, "schemas", "icons.toml")
+const SCHEMA_PATH = joinpath(DATA_DIR, "icons", "schema.toml")
 const ICONS_PATH = joinpath(DATA_DIR, "icons", "julia", "icons-julia-$(VERSION).local.tsv")
 const HEADER = ("code_points", "chars", "tab_completions", "unicode_name")
 
