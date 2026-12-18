@@ -620,6 +620,18 @@ def build_phrases(
         if not isinstance(payload, str):
             raise TypeError(f"Invalid snippet {source}: payload must be a string.")
 
+        if "triggers" in updates:
+            triggers = updates.pop("triggers")
+            if not isinstance(triggers, list) or not all(
+                isinstance(trigger, str) for trigger in triggers
+            ):
+                raise TypeError(
+                    f"Invalid snippet {source}: triggers must be a list of strings."
+                )
+            updates = _merge_dicts(
+                {"abbreviation": {"abbreviations": triggers}}, updates
+            )
+
         metadata = _merge_dicts(
             template,
             {"description": source.stem} | updates | {"sendMode": str(send_mode)},
@@ -649,9 +661,6 @@ def build_scripts(
 ) -> None:
     """Build Python scripts and TOML metadata overrides under build_dir."""
     sources = sorted(source_dir.glob("**/*.toml" if recursive else "*.toml"))
-    if not recursive and not sources:
-        return
-
     build_dir = build_dir / source_dir.name
     build_dir.mkdir(parents=True)
 
@@ -701,10 +710,10 @@ def build_assets(
     """Reset build_dir and build all assets without prompts or installation."""
     clear_build_assets(build_dir)
     template_dir = asset_dir / "templates"
-    phrases_dir = asset_dir / "phrases"
+    snippets_dir = asset_dir.parent / "snippets"
     scripts_dir = asset_dir / "scripts"
     assert template_dir.is_dir()
-    assert phrases_dir.is_dir()
+    assert snippets_dir.is_dir()
     assert scripts_dir.is_dir()
 
     # get templates
@@ -713,28 +722,35 @@ def build_assets(
     with (template_dir / "script.json").open(encoding="utf8") as file:
         script_template: JSON = json.load(file)
 
-    # build phrases
+    # Build phrases from icon tables.
+    icons_build_dir = build_dir / "icons"
+    icons_build_dir.mkdir()
     for source in source_directories:
         build_phrases_from_tsv(
             source,
-            build_dir,
+            icons_build_dir,
             template=phrase_template,
             send_mode=send_mode,
             duplicates=duplicates,
         )
 
-    # build phrases
-    for source in sorted(phrases_dir.iterdir()):
+    # Build shared text snippets.
+    snippets_build_dir = build_dir / "snippets"
+    snippets_build_dir.mkdir()
+    for source in sorted(snippets_dir.iterdir()):
         if source.is_dir():
             build_phrases(
-                source, build_dir, template=phrase_template, send_mode=send_mode
+                source,
+                snippets_build_dir,
+                template=phrase_template,
+                send_mode=send_mode,
             )
 
-    # build scripts
+    # Build standalone scripts and their collections under scripts/.
     build_scripts(scripts_dir, build_dir, template=script_template, recursive=False)
     for source in sorted(scripts_dir.iterdir()):
         if source.is_dir():
-            build_scripts(source, build_dir, template=script_template)
+            build_scripts(source, build_dir / "scripts", template=script_template)
 
 
 def validate_install_target(
