@@ -1,0 +1,29 @@
+{
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "title": "Shared TOML snippet",
+    "description": "The shared fields for one TOML snippet in data/snippets/.",
+    "type": "object",
+    "additionalProperties": false,
+    "required": ["triggers", "payload"],
+    "properties": {
+        "triggers": {
+            "type": "array",
+            "description": "Literal trigger aliases. Preserve whitespace exactly, including any trailing character used to complete the trigger.",
+            "items": { "type": "string" },
+            "examples": [["!table", "!tab"], ["\\rightarrow ", "\\to "]]
+        },
+        "payload": {
+            "type": "string",
+            "description": "Exact replacement text. It may contain Unicode, multiple lines, or whitespace such as a tab or newline."
+        },
+        "description": {
+            "type": "string",
+            "description": "Optional display label. The AutoKey installer uses the file name without the .toml extension when this field is omitted."
+        },
+        "manual_install": {
+            "type": "boolean",
+            "description": "Prompt before including this snippet during interactive installation.",
+            "default": false
+        }
+    }
+}
