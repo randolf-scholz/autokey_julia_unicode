@@ -1,6 +1,6 @@
 {
     "$schema": "https://json-schema.org/draft/2020-12/schema",
-    "title": "Icon TSV schema definition",
+    "title": "TSV format specification",
     "description": "Validates required-column declarations and column specifications. Required column names must reference defined columns; this relationship, TSV contents, and regex semantics require separate validation.",
     "type": "object",
     "additionalProperties": true,

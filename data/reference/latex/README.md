@@ -7,7 +7,7 @@ The reverse index, from Unicode sequences to available LaTeX expressions, can be
 derived by joining on `code_points`.
 
 The [LaTeX schema](schema.toml) defines the columns and serialization.
-It reuses [schema-definition.json](../../schemas/schema-definition.json) to validate
+It uses [tsv-format.schema.json](../../schemas/tsv-format.schema.json) to validate
 the column definitions with Tombi.
 
 | Column        | Required | Meaning                                                   |

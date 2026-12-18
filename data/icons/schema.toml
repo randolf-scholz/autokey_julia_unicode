@@ -1,4 +1,4 @@
-#:schema ../schemas/schema-definition.json
+#:schema ../schemas/tsv-format.schema.json
 # Draft contract for icon TSV files.
 # This is a project-specific schema vocabulary, not a standard TOML schema.
 # Columns are identified by table key; TOML table order is not significant.
