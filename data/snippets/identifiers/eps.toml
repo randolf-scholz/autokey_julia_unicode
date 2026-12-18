@@ -1,3 +1,3 @@
 description = "Eps (machine epsilon)"
-triggers = ['\EPS ', '\Eps ']
+triggers = ['\EPS', '\Eps']
 payload = "𝙴𝚙𝚜"

@@ -137,6 +137,11 @@ optional `description` and `manual_install` fields. The Tombi configuration in
 `pyproject.toml` applies the schema to TOML files anywhere under `data/snippets/`.
 [Shared snippet schema](../data/snippets/schema.json)
 
+Store each trigger without its completion key. AutoKey's builder appends Space
+by default (`--trigger-char='\s'`). Use `--trigger-char='\t'` for Tab. This applies
+to all shared snippets, including LaTeX and Markdown triggers such as `!eq` and
+`!py`.
+
 Set `manual_install = true` in any phrase TOML file to prompt for that phrase
 during installation. The phrase template defaults this setting to `false`.
 Build-only runs generate all phrases without prompting. AutoKey ignores
@@ -171,7 +176,7 @@ Special characters use the same TOML format in `data/snippets/special/`.
 Their generated files are built in `build/autokey/snippets/special/` with filenames
 such as `tabulator.txt` and `newline.txt`. Both are always built. Installation
 asks about each individually and includes only the selected payload/metadata pairs.
-Type `\shrug` followed by Space for the ASCII shrug.
+With the default setting, type `\shrug` followed by Space for the ASCII shrug.
 
 ### Custom scripts
 

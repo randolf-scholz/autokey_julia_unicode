@@ -16,8 +16,9 @@ subdirectory is one collection: `icons/julia/` contains Julia's tables, and
 files in a collection share an output directory and duplicate checks.
 
 Shared snippets in `snippets/` use a `triggers` list and a `payload` string.
-Trigger strings are literal, including any trailing spaces. AutoKey scripts and
-their TOML metadata live in `autokey/scripts/`. Espanso regex matches can call
+Store trigger strings without the completion character. AutoKey appends Space
+by default, or Tab when configured. AutoKey scripts and their TOML metadata
+live in `autokey/scripts/`. Espanso regex matches can call
 helpers from `espanso/scripts/`.
 [AutoKey asset sources](../docs/installation.md#asset-sources) and
 [Espanso configuration](../docs/espanso.md)

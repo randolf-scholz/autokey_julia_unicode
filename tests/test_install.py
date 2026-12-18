@@ -120,10 +120,10 @@ def temporary_project() -> Generator[Path]:
             yield directory
 
 
-def build_project() -> Path:
+def build_project(*options: str) -> Path:
     """Build the default icon collection and synthetic assets."""
     write_icons(install.DATA_DIR / ICONS_DIR / "letters" / ICONS_FILENAME)
-    assert install.main(["--build-only", "--sendmode", "1"]) == 0
+    assert install.main(["--build-only", "--sendmode", "1", *options]) == 0
     return install.BUILD_DIR
 
 
@@ -133,18 +133,32 @@ def run_install(target: Path, answers: str) -> int:
         return install.main(["--autokey-directory", str(target), "--sendmode", "1"])
 
 
-def test_build_discovers_shared_snippets() -> None:
+@pytest.mark.parametrize(
+    ("options", "terminator"),
+    [((), " "), ((r"--trigger-char=\s",), " "), ((r"--trigger-char=\t",), "\t")],
+)
+def test_build_appends_snippet_trigger_char(
+    options: tuple[str, ...], terminator: str
+) -> None:
     with temporary_project():
         snippets = install.DATA_DIR / "snippets"
         (snippets / SNIPPET_FILE).write_text(
-            'triggers = ["!snippet", "!other "]\npayload = "shared snippet\\n"\n'
+            'triggers = ["!snippet", "!other"]\npayload = "shared snippet\\n"\n'
         )
 
-        result = build_project() / SNIPPETS_DIR / SNIPPET_FILE
+        build = build_project(*options)
+        result = build / SNIPPETS_DIR / SNIPPET_FILE
         assert result.with_suffix(".txt").read_bytes() == b"shared snippet\n"
         metadata = json.loads(result.with_suffix(".json").read_text())
-        assert metadata["abbreviation"]["abbreviations"] == ["!snippet", "!other "]
+        assert metadata["abbreviation"]["abbreviations"] == [
+            "!snippet" + terminator,
+            "!other" + terminator,
+        ]
         assert "triggers" not in metadata
+
+        markdown = (build / SNIPPETS_DIR / MARKDOWN_SNIPPET).with_suffix(".json")
+        metadata = json.loads(markdown.read_text())
+        assert metadata["abbreviation"]["abbreviations"] == ["!py" + terminator]
 
 
 def test_phrase_overrides_preserve_payload() -> None:
@@ -420,7 +434,7 @@ class TestInstallation:
             markdown = target / SNIPPETS_DIR / MARKDOWN_SNIPPET
             assert markdown.with_suffix(".txt").read_bytes() == b"```py\n\n```\n"
             metadata = json.loads(markdown.with_suffix(".json").read_text())
-            assert metadata["abbreviation"]["abbreviations"] == ["!py"]
+            assert metadata["abbreviation"]["abbreviations"] == ["!py "]
             assert metadata["sendMode"] == "<ctrl>+<shift>+v"
 
             # Editing the installed copy must not alter the retained build.

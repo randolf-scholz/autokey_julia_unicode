@@ -41,6 +41,7 @@ class SendMode(StrEnum):
 
 
 SEND_MODES: Final[Mapping[int, str]] = {i: m.value for i, m in enumerate(SendMode)}
+TRIGGER_CHARS: Final[Mapping[str, str]] = {r"\s": " ", r"\t": "\t"}
 
 
 class ConsoleFormatter(logging.Formatter):
@@ -604,7 +605,12 @@ def validate_metadata(metadata: JSON, source: Path) -> None:
 
 
 def build_phrases(
-    source_dir: Path, build_dir: Path, *, template: JSON, send_mode: SendMode
+    source_dir: Path,
+    build_dir: Path,
+    *,
+    template: JSON,
+    send_mode: SendMode,
+    trigger_char: str = " ",
 ) -> None:
     """Build TOML phrase assets in a collection under build_dir."""
     build_dir = build_dir / source_dir.name
@@ -628,8 +634,9 @@ def build_phrases(
                 raise TypeError(
                     f"Invalid snippet {source}: triggers must be a list of strings."
                 )
+            abbreviations = [f"{trigger}{trigger_char}" for trigger in triggers]
             updates = _merge_dicts(
-                {"abbreviation": {"abbreviations": triggers}}, updates
+                {"abbreviation": {"abbreviations": abbreviations}}, updates
             )
 
         metadata = _merge_dicts(
@@ -704,6 +711,7 @@ def build_assets(
     *,
     send_mode: SendMode,
     duplicates: Literal["error", "skip"],
+    trigger_char: str = " ",
     build_dir: Path = BUILD_DIR,
     asset_dir: Path = ASSET_DIR,
 ) -> None:
@@ -744,6 +752,7 @@ def build_assets(
                 snippets_build_dir,
                 template=phrase_template,
                 send_mode=send_mode,
+                trigger_char=trigger_char,
             )
 
     # Build standalone scripts and their collections under scripts/.
@@ -869,6 +878,12 @@ def main(argv: Sequence[str] | None = None) -> int:
         ),
     )
     parser.add_argument(
+        "--trigger-char",
+        choices=TRIGGER_CHARS,
+        default=r"\s",
+        help=r"Complete shared snippets with \s (Space, default) or \t (Tab).",
+    )
+    parser.add_argument(
         "--target-directory",
         default="",
         type=str,
@@ -953,6 +968,7 @@ def main(argv: Sequence[str] | None = None) -> int:
             source_directories,
             send_mode=SendMode(send_mode),
             duplicates=args.duplicates,
+            trigger_char=TRIGGER_CHARS[args.trigger_char],
             build_dir=BUILD_DIR,
             asset_dir=ASSET_DIR,
         )

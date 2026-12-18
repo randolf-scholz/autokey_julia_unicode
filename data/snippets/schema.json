@@ -8,9 +8,9 @@
     "properties": {
         "triggers": {
             "type": "array",
-            "description": "Literal trigger aliases. Preserve whitespace exactly, including any trailing character used to complete the trigger.",
+            "description": "Literal trigger aliases without the completion character. The AutoKey builder appends its configured completion character.",
             "items": { "type": "string" },
-            "examples": [["!table", "!tab"], ["\\rightarrow ", "\\to "]]
+            "examples": [["!table", "!tab"], ["\\rightarrow", "\\to"]]
         },
         "payload": {
             "type": "string",
