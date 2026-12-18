@@ -2,8 +2,8 @@
 """Import Unicode data into TSV files with ``python src/import_ucd.py``.
 
 Read Blocks.txt, UnicodeData.txt, and NameAliases.txt from third_party/ucd.
-Write schema-compliant tables to data/ucd/blocks, their concatenation to
-data/ucd/unicode.tsv, and the block index to data/ucd/blocks.tsv.
+Write schema-compliant block TSVs, a combined unicode.tsv, and a blocks.tsv
+index under data/reference/ucd/.
 Skip UnicodeData's First/Last ranges,
 including their endpoint records, to keep the symbol tables compact.
 Omit surrogates because they cannot be encoded as standalone UTF-8 symbols.
@@ -23,7 +23,7 @@ from typing import NamedTuple
 
 PROJECT_DIR = Path(__file__).resolve().parents[1]
 UCD_DIR = PROJECT_DIR / "third_party" / "ucd"
-ICON_DIR = PROJECT_DIR / "data" / "ucd" / "blocks"
+ICON_DIR = PROJECT_DIR / "data" / "reference" / "ucd" / "blocks"
 SCHEMA_PATH = PROJECT_DIR / "data" / "schemas" / "icons.toml"
 EXCLUDED_CHARS = frozenset("\t\r\n")
 UNICODE_DATA_FIELD_COUNT = 15

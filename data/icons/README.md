@@ -82,9 +82,9 @@ presentation. Include the variation selector in both `chars` and `code_points`.
 
 ## Unicode Character Database tables
 
-`data/ucd/blocks/`, `data/ucd/unicode.tsv`, and `data/ucd/blocks.tsv` are generated
-from the locally fetched Unicode Character Database. The block index has its own
-columns: `block_start`, `block_end`, and `block_name`.
+The UCD importer generates `blocks/`, `unicode.tsv`, and `blocks.tsv` under
+`data/reference/ucd/` from the locally fetched Unicode Character Database. The
+block index has three columns, `block_start`, `block_end`, and `block_name`.
 See the [UCD notes](../../third_party/README.md#unicode-character-database)
 for sources, filtering rules, and regeneration instructions.
 
@@ -99,4 +99,5 @@ just validate 'data/icons/custom/*.tsv'
 ```
 
 These checks validate the schema and the relationship between `chars` and
-`code_points`. Add `--check-icons` to also check names against `data/ucd/unicode.tsv`.
+`code_points`. Add `--check-icons` to also check names against
+`data/reference/ucd/unicode.tsv`.

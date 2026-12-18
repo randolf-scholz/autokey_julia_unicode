@@ -4,7 +4,7 @@
 Requires the LaTeX base and unicode-math source tables, and kpsewhich unless
 --source-dir is provided.
 unicode-math supplies Unicode identities, not the inventory of base commands.
-See data/latex/README.md for the exact coverage and encoding assumptions.
+See data/reference/latex/README.md for the exact coverage and encoding assumptions.
 """
 
 import argparse
@@ -18,7 +18,7 @@ from pathlib import Path
 from typing import NamedTuple
 
 PROJECT_DIR = Path(__file__).resolve().parents[1]
-OUTPUT = PROJECT_DIR / "data" / "latex" / "latex2e.tsv"
+OUTPUT = PROJECT_DIR / "data" / "reference" / "latex" / "latex2e.tsv"
 HEADER = ("code_points", "chars", "mode", "latex_code")
 
 # Fragments/modifiers and extensible fills have no standalone character identity.

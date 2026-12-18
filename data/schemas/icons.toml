@@ -96,7 +96,7 @@ spaces, and hyphens; case is ignored. The pattern checks allowed characters,
 not the full Unicode naming grammar. Every cell and list item must be nonempty.
 If a character has no formal name, use its first alias in NameAliases.txt, in file order.
 UnicodeData range labels and legacy names are not character names.
-With --check-icons, match the names against data/ucd/unicode.tsv, ignoring case.
+With --check-icons, match the names against data/reference/ucd/unicode.tsv, ignoring case.
 For a base character followed by one variation selector, the base name alone
 is also accepted. Skip name checks for sequences containing code points absent
 from the reference table. Whitespace is significant.
