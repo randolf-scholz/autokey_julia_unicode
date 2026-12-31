@@ -1,0 +1,7 @@
+code_points	chars	tab_completions	unicode_name	base
+U+27E6	⟦	\bb[, \[[	Mathematical Left White Square Bracket	[[
+U+27E7	⟧	\bb], \]]	Mathematical Right White Square Bracket	]]
+U+27E8	⟨	\langle, \<	Mathematical Left Angle Bracket	<
+U+27E9	⟩	\rangle, \>	Mathematical Right Angle Bracket	>
+U+27EA	⟪	\bb<, \<<, \bblangle	Mathematical Left Double Angle Bracket	<<
+U+27EB	⟫	\bb>, \>>, \bbrangle	Mathematical Right Double Angle Bracket	>>

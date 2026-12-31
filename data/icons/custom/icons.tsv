@@ -10,12 +10,6 @@ U+208F	₏	\highlowverticalline, \highlowvert	Modifier Letter High and Low Verti
 U+21AF	↯	\downzigarrow, \contradiction	Downwards Zigzag Arrow
 U+2368	⍨	\:~	APL FUNCTIONAL SYMBOL TILDE DIAERESIS	~
 U+2551	║	\bignorm, \big|	Box Drawings Double Vertical	|
-U+27E6	⟦	\bb[, \[[	Mathematical Left White Square Bracket	[[
-U+27E7	⟧	\bb], \]]	Mathematical Right White Square Bracket	]]
-U+27E8	⟨	\langle, \<	Mathematical Left Angle Bracket	<
-U+27E9	⟩	\rangle, \>	Mathematical Right Angle Bracket	>
-U+27EA	⟪	\bb<, \<<, \bblangle	Mathematical Left Double Angle Bracket	<<
-U+27EB	⟫	\bb>, \>>, \bbrangle	Mathematical Right Double Angle Bracket	>>
 U+29FA	⧺	\++	Double Plus	++
 U+29FB	⧻	\+++	Triple Plus	+++
 U+2AEB	⫫	\indep, \independence, \independent	Double Up Tack
