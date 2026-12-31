@@ -7,22 +7,6 @@ U+03B5	ε	\eps	Greek Small Letter Epsilon	e
 U+03BF	ο	\omicron	Greek Small Letter Omicron	o
 U+1AB2	᪲	\^oo, \^infty	Combining Infinity
 U+21AF	↯	\downzigarrow, \contradiction	Downwards Zigzag Arrow
-U+2206	∆	\increment, \inc	Increment	Δ
-U+2219	∙	\argdot, \bulletoperator	Bullet Operator
-U+2227	∧	\and	Logical And
-U+2228	∨	\or	Logical Or
-U+2254	≔	\:=, \coloneq, \coloneqq	Colon Equals	=
-U+2255	≕	\=:, \eqcolon, \eqqcolon	Equals Colon	=
-U+2257	≗	\o=, \circeq	Ring Equal To	=
-U+2259	≙	\hateq, \wedgeq	Estimates	=
-U+225A	≚	\v=, \veeeq	Equiangular To	=
-U+225B	≛	\*=, \stareq	Star Equals	=
-U+225C	≜	\del=, \deleq, \triangleq, \triangleeq	Delta Equal To	=
-U+225D	≝	\def=, \defeq, \eqdef	Equal to By Definition	=
-U+225E	≞	\m=, \measeq	Measured By	=
-U+225F	≟	\?=, \questeq	Questioned Equal To	=
-U+22C0	⋀	\bigand	N-Ary Logical And
-U+22C1	⋁	\bigor	N-Ary Logical Or
 U+2368	⍨	\:~	APL FUNCTIONAL SYMBOL TILDE DIAERESIS	~
 U+2551	║	\bignorm, \big|	Box Drawings Double Vertical	|
 U+27E6	⟦	\bb[, \[[	Mathematical Left White Square Bracket	[[
