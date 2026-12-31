@@ -1,0 +1,3 @@
+description = "OOM (Out Of Memory)"
+triggers = ['\OOM', '\oom']
+payload = "𝙾𝙾𝙼"
