@@ -6,7 +6,7 @@ exclude = '\.idea/|\.vscode/|third_party/'
 minimum_prek_version = "0.5.10"
 fail_fast = false
 update.cooldown_days = 7
-default_language_version = { python = "3.15", node = "26.13.0" }
+default_language_version = { python = "3.15", node = "lts" }
 
 [[repos]]
 repo = "builtin"
