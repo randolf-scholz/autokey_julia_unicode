@@ -1,0 +1,59 @@
+block	start	end	covered	assigned	coverage
+Basic Latin	U+0000	U+007F	42	128	32.81%
+Latin-1 Supplement	U+0080	U+00FF	44	128	34.38%
+Latin Extended-A	U+0100	U+017F	10	128	7.81%
+Latin Extended-B	U+0180	U+024F	5	208	2.40%
+IPA Extensions	U+0250	U+02AF	49	96	51.04%
+Spacing Modifier Letters	U+02B0	U+02FF	21	80	26.25%
+Combining Diacritical Marks	U+0300	U+036F	27	112	24.11%
+Greek and Coptic	U+0370	U+03FF	68	135	50.37%
+Combining Diacritical Marks Extended	U+1AB0	U+1AFF	1	65	1.54%
+Phonetic Extensions	U+1D00	U+1D7F	64	128	50.00%
+Phonetic Extensions Supplement	U+1D80	U+1DBF	7	64	10.94%
+General Punctuation	U+2000	U+206F	43	111	38.74%
+Superscripts and Subscripts	U+2070	U+209F	45	46	97.83%
+Currency Symbols	U+20A0	U+20CF	2	37	5.41%
+Combining Diacritical Marks for Symbols	U+20D0	U+20FF	20	33	60.61%
+Letterlike Symbols	U+2100	U+214F	80	80	100.00%
+Number Forms	U+2150	U+218F	49	60	81.67%
+Arrows	U+2190	U+21FF	103	112	91.96%
+Mathematical Operators	U+2200	U+22FF	256	256	100.00%
+Miscellaneous Technical	U+2300	U+23FF	57	256	22.27%
+Control Pictures	U+2400	U+243F	2	42	4.76%
+Enclosed Alphanumerics	U+2460	U+24FF	160	160	100.00%
+Box Drawing	U+2500	U+257F	5	128	3.91%
+Block Elements	U+2580	U+259F	8	32	25.00%
+Geometric Shapes	U+25A0	U+25FF	96	96	100.00%
+Miscellaneous Symbols	U+2600	U+26FF	89	256	34.77%
+Dingbats	U+2700	U+27BF	37	192	19.27%
+Miscellaneous Mathematical Symbols-A	U+27C0	U+27EF	19	48	39.58%
+Supplemental Arrows-A	U+27F0	U+27FF	13	16	81.25%
+Supplemental Arrows-B	U+2900	U+297F	93	128	72.66%
+Miscellaneous Mathematical Symbols-B	U+2980	U+29FF	56	128	43.75%
+Supplemental Mathematical Operators	U+2A00	U+2AFF	217	256	84.77%
+Miscellaneous Symbols and Arrows	U+2B00	U+2BFF	68	254	26.77%
+Latin Extended-C	U+2C60	U+2C7F	2	32	6.25%
+Supplemental Punctuation	U+2E00	U+2E7F	2	98	2.04%
+CJK Symbols and Punctuation	U+3000	U+303F	3	64	4.69%
+Enclosed CJK Letters and Months	U+3200	U+32FF	2	255	0.78%
+Modifier Tone Letters	U+A700	U+A71F	3	32	9.38%
+Latin Extended-D	U+A720	U+A7FF	7	206	3.40%
+Variation Selectors	U+FE00	U+FE0F	16	16	100.00%
+Small Form Variants	U+FE50	U+FE6F	26	26	100.00%
+Halfwidth and Fullwidth Forms	U+FF00	U+FFEF	96	225	42.67%
+Latin Extended-F	U+10780	U+107BF	1	62	1.61%
+Musical Symbols	U+1D100	U+1D1FF	33	256	12.89%
+Mathematical Alphanumeric Symbols	U+1D400	U+1D7FF	996	997	99.90%
+Latin Extended-G	U+1DF00	U+1DFFF	2	188	1.06%
+Cyrillic Extended-D	U+1E030	U+1E08F	1	63	1.59%
+Mahjong Tiles	U+1F000	U+1F02F	1	44	2.27%
+Playing Cards	U+1F0A0	U+1F0FF	1	82	1.22%
+Enclosed Alphanumeric Supplement	U+1F100	U+1F1FF	15	201	7.46%
+Enclosed Ideographic Supplement	U+1F200	U+1F2FF	15	64	23.44%
+Miscellaneous Symbols and Pictographs	U+1F300	U+1F5FF	562	768	73.18%
+Emoticons	U+1F600	U+1F64F	80	80	100.00%
+Transport and Map Symbols	U+1F680	U+1F6FF	92	120	76.67%
+Geometric Shapes Extended	U+1F780	U+1F7FF	13	120	10.83%
+Supplemental Arrows-C	U+1F800	U+1F8FF	1	171	0.58%
+Supplemental Symbols and Pictographs	U+1F900	U+1F9FF	238	256	92.97%
+Symbols and Pictographs Extended-A	U+1FA70	U+1FAFF	107	128	83.59%

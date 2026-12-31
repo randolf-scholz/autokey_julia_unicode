@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="320" viewBox="0 0 800 320" role="img" aria-labelledby="title total description">
+  <title id="title">Unicode abbreviation coverage by block</title>
+  <desc id="description">Blocks are shown in Unicode range order. Bars show the share of assigned characters with an abbreviation.</desc>
+  <rect x="0.5" y="0.5" width="799" height="319" rx="10" fill="#f8fafc" stroke="#cbd5e1"/>
+  <g font-family="system-ui, sans-serif" font-size="12" fill="#475569">
+    <text id="total" x="20" y="24" font-size="14" font-weight="600" fill="#0f172a">4,171 unique code points across 58 blocks</text>
+    <text x="407" y="24">0%</text>
+    <text x="539" y="24" text-anchor="middle">50%</text>
+    <text x="671" y="24" text-anchor="end">100%</text>
+  </g>
+  <g font-family="system-ui, sans-serif" font-size="13" fill="#0f172a">
+    <text x="20" y="49" font-family="monospace" font-size="12" fill="#475569">[2190-21FF]</text>
+    <text x="137" y="49">Arrows</text>
+    <rect x="407" y="38" width="264" height="12" rx="3" fill="#dbe4ed"/>
+    <rect x="407" y="38" width="242.786" height="12" rx="3" fill="#0369a1"/>
+    <text x="780" y="49" text-anchor="end">103 / 112</text>
+    <text x="20" y="76" font-family="monospace" font-size="12" fill="#475569">[2200-22FF]</text>
+    <text x="137" y="76">Mathematical Operators</text>
+    <rect x="407" y="65" width="264" height="12" rx="3" fill="#dbe4ed"/>
+    <rect x="407" y="65" width="264.000" height="12" rx="3" fill="#0369a1"/>
+    <text x="780" y="76" text-anchor="end">256 / 256</text>
+    <text x="20" y="103" font-family="monospace" font-size="12" fill="#475569">[2460-24FF]</text>
+    <text x="137" y="103">Enclosed Alphanumerics</text>
+    <rect x="407" y="92" width="264" height="12" rx="3" fill="#dbe4ed"/>
+    <rect x="407" y="92" width="264.000" height="12" rx="3" fill="#0369a1"/>
+    <text x="780" y="103" text-anchor="end">160 / 160</text>
+    <text x="20" y="130" font-family="monospace" font-size="12" fill="#475569">[25A0-25FF]</text>
+    <text x="137" y="130">Geometric Shapes</text>
+    <rect x="407" y="119" width="264" height="12" rx="3" fill="#dbe4ed"/>
+    <rect x="407" y="119" width="264.000" height="12" rx="3" fill="#0369a1"/>
+    <text x="780" y="130" text-anchor="end">96 / 96</text>
+    <text x="20" y="157" font-family="monospace" font-size="12" fill="#475569">[2A00-2AFF]</text>
+    <text x="137" y="157">Supplemental Mathematical Operators</text>
+    <rect x="407" y="146" width="264" height="12" rx="3" fill="#dbe4ed"/>
+    <rect x="407" y="146" width="223.781" height="12" rx="3" fill="#0369a1"/>
+    <text x="780" y="157" text-anchor="end">217 / 256</text>
+    <text x="20" y="184" font-family="monospace" font-size="12" fill="#475569">[FF00-FFEF]</text>
+    <text x="137" y="184">Halfwidth and Fullwidth Forms</text>
+    <rect x="407" y="173" width="264" height="12" rx="3" fill="#dbe4ed"/>
+    <rect x="407" y="173" width="112.640" height="12" rx="3" fill="#0369a1"/>
+    <text x="780" y="184" text-anchor="end">96 / 225</text>
+    <text x="20" y="211" font-family="monospace" font-size="12" fill="#475569">[1D400-1D7FF]</text>
+    <text x="137" y="211">Mathematical Alphanumeric Symbols</text>
+    <rect x="407" y="200" width="264" height="12" rx="3" fill="#dbe4ed"/>
+    <rect x="407" y="200" width="263.735" height="12" rx="3" fill="#0369a1"/>
+    <text x="780" y="211" text-anchor="end">996 / 997</text>
+    <text x="20" y="238" font-family="monospace" font-size="12" fill="#475569">[1F300-1F5FF]</text>
+    <text x="137" y="238">Miscellaneous Symbols and Pictographs</text>
+    <rect x="407" y="227" width="264" height="12" rx="3" fill="#dbe4ed"/>
+    <rect x="407" y="227" width="193.188" height="12" rx="3" fill="#0369a1"/>
+    <text x="780" y="238" text-anchor="end">562 / 768</text>
+    <text x="20" y="265" font-family="monospace" font-size="12" fill="#475569">[1F900-1F9FF]</text>
+    <text x="137" y="265">Supplemental Symbols and Pictographs</text>
+    <rect x="407" y="254" width="264" height="12" rx="3" fill="#dbe4ed"/>
+    <rect x="407" y="254" width="245.438" height="12" rx="3" fill="#0369a1"/>
+    <text x="780" y="265" text-anchor="end">238 / 256</text>
+    <text x="20" y="292" font-family="monospace" font-size="12" fill="#475569">[1FA70-1FAFF]</text>
+    <text x="137" y="292">Symbols and Pictographs Extended-A</text>
+    <rect x="407" y="281" width="264" height="12" rx="3" fill="#dbe4ed"/>
+    <rect x="407" y="281" width="220.688" height="12" rx="3" fill="#0369a1"/>
+    <text x="780" y="292" text-anchor="end">107 / 128</text>
+  </g>
+</svg>
