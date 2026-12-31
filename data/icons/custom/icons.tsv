@@ -6,6 +6,7 @@ U+039F	Ο	\Omicron	Greek Capital Letter Omicron	O
 U+03B5	ε	\eps	Greek Small Letter Epsilon	e
 U+03BF	ο	\omicron	Greek Small Letter Omicron	o
 U+1AB2	᪲	\^oo, \^infty	Combining Infinity
+U+208F	₏	\highlowverticalline, \highlowvert	Modifier Letter High and Low Vertical Line	|
 U+21AF	↯	\downzigarrow, \contradiction	Downwards Zigzag Arrow
 U+2368	⍨	\:~	APL FUNCTIONAL SYMBOL TILDE DIAERESIS	~
 U+2551	║	\bignorm, \big|	Box Drawings Double Vertical	|
@@ -21,4 +22,5 @@ U+2AEB	⫫	\indep, \independence, \independent	Double Up Tack
 U+2E28	⸨	\bb), \((, \bblparen	Left Double Parenthesis	((
 U+2E29	⸩	\bb(, \)), \bbrparen	Right Double Parenthesis	))
 U+1D78	ᵸ	\hermitian, \htp	Modifier Letter Cyrillic En	H
+U+1D6A6	𝚦	\itlongswithdescenders, \itlongsdesc	Mathematical Italic Small Ligature Long S with Descender S	𝾕
 U+1E040	𞁀	\transpose, \tp	Modifier Letter Cyrillic Small Te	T

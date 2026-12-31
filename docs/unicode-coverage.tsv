@@ -11,12 +11,12 @@ Combining Diacritical Marks Extended	U+1AB0	U+1AFF	1	65	1.54%
 Phonetic Extensions	U+1D00	U+1D7F	64	128	50.00%
 Phonetic Extensions Supplement	U+1D80	U+1DBF	7	64	10.94%
 General Punctuation	U+2000	U+206F	43	111	38.74%
-Superscripts and Subscripts	U+2070	U+209F	45	46	97.83%
+Superscripts and Subscripts	U+2070	U+209F	46	46	100.00%
 Currency Symbols	U+20A0	U+20CF	2	37	5.41%
 Combining Diacritical Marks for Symbols	U+20D0	U+20FF	20	33	60.61%
 Letterlike Symbols	U+2100	U+214F	80	80	100.00%
-Number Forms	U+2150	U+218F	49	60	81.67%
-Arrows	U+2190	U+21FF	103	112	91.96%
+Number Forms	U+2150	U+218F	60	60	100.00%
+Arrows	U+2190	U+21FF	112	112	100.00%
 Mathematical Operators	U+2200	U+22FF	256	256	100.00%
 Miscellaneous Technical	U+2300	U+23FF	57	256	22.27%
 Control Pictures	U+2400	U+243F	2	42	4.76%
@@ -27,10 +27,10 @@ Geometric Shapes	U+25A0	U+25FF	96	96	100.00%
 Miscellaneous Symbols	U+2600	U+26FF	89	256	34.77%
 Dingbats	U+2700	U+27BF	37	192	19.27%
 Miscellaneous Mathematical Symbols-A	U+27C0	U+27EF	19	48	39.58%
-Supplemental Arrows-A	U+27F0	U+27FF	13	16	81.25%
+Supplemental Arrows-A	U+27F0	U+27FF	16	16	100.00%
 Supplemental Arrows-B	U+2900	U+297F	93	128	72.66%
 Miscellaneous Mathematical Symbols-B	U+2980	U+29FF	56	128	43.75%
-Supplemental Mathematical Operators	U+2A00	U+2AFF	217	256	84.77%
+Supplemental Mathematical Operators	U+2A00	U+2AFF	256	256	100.00%
 Miscellaneous Symbols and Arrows	U+2B00	U+2BFF	68	254	26.77%
 Latin Extended-C	U+2C60	U+2C7F	2	32	6.25%
 Supplemental Punctuation	U+2E00	U+2E7F	2	98	2.04%
@@ -43,7 +43,7 @@ Small Form Variants	U+FE50	U+FE6F	26	26	100.00%
 Halfwidth and Fullwidth Forms	U+FF00	U+FFEF	96	225	42.67%
 Latin Extended-F	U+10780	U+107BF	1	62	1.61%
 Musical Symbols	U+1D100	U+1D1FF	33	256	12.89%
-Mathematical Alphanumeric Symbols	U+1D400	U+1D7FF	996	997	99.90%
+Mathematical Alphanumeric Symbols	U+1D400	U+1D7FF	997	997	100.00%
 Latin Extended-G	U+1DF00	U+1DFFF	2	188	1.06%
 Cyrillic Extended-D	U+1E030	U+1E08F	1	63	1.59%
 Mahjong Tiles	U+1F000	U+1F02F	1	44	2.27%

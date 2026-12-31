@@ -1,0 +1,10 @@
+code_points	chars	tab_completions	unicode_name
+U+21EB	⇫	\whiteuparrowpedestal	UPWARDS WHITE ARROW ON PEDESTAL
+U+21EC	⇬	\whiteuparrowpedestalhbar	UPWARDS WHITE ARROW ON PEDESTAL WITH HORIZONTAL BAR
+U+21ED	⇭	\whiteuparrowpedestalvbar	UPWARDS WHITE ARROW ON PEDESTAL WITH VERTICAL BAR
+U+21EE	⇮	\whitedoubleuparrow	UPWARDS WHITE DOUBLE ARROW
+U+21EF	⇯	\whitedoubleuparrowpedestal	UPWARDS WHITE DOUBLE ARROW ON PEDESTAL
+U+21F0	⇰	\whiterightarrowfromwall	RIGHTWARDS WHITE ARROW FROM WALL
+U+21F1	⇱	\nwarrowtocorner	NORTH WEST ARROW TO CORNER
+U+21F2	⇲	\searrowtocorner	SOUTH EAST ARROW TO CORNER
+U+21F3	⇳	\whiteupdownarrow	UP DOWN WHITE ARROW
