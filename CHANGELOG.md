@@ -1,6 +1,49 @@
 # CHANGELOG
 
-## 0.2.0 (unreleased)
+## 0.2.1 (2026-12-31)
+
+### Added
+
+- Added an Espanso match builder. `just build-espanso` generates YAML files
+  from the bundled icon and snippet collections in `build/espanso/match/`.
+  The generated triggers end with Space. See the [Espanso guide](docs/espanso.md).
+- Added abbreviations for all 256 Mathematical Operators and filled the
+  remaining gaps in six Unicode blocks. All assigned code points now have
+  abbreviations in Number Forms, Arrows, Supplemental Arrows-A, Supplemental
+  Mathematical Operators, Superscripts and Subscripts, and Mathematical
+  Alphanumeric Symbols.
+- Added `\circled` aliases for circled letters and numbers, plus aliases for
+  the registered sign, logical conjunction and disjunction, and the long
+  leftwards double arrow.
+- Added Markdown snippets for display math and fenced `math`, `python`, and
+  `text` blocks. Moved the existing details snippet into the Markdown
+  collection. Added stylized identifier snippets for values and abbreviations
+  such as `NaN`, `null`, `EOF`, `OOM`, `RNG`, and `ULP`.
+- Added a Unicode coverage chart and a [block-by-block report](docs/unicode-coverage.tsv).
+  The release covers 4,235 distinct code points across 58 blocks. Run
+  `just coverage` to refresh the reports or `just coverage --block "Mathematical Operators"`
+  to inspect aliases and gaps for a block.
+
+### Changed
+
+- AutoKey now completes shared snippets, including existing LaTeX templates,
+  with Space by default. Pass `--trigger-char='\t'` to use Tab.
+- Use `\shrug` for `¯\_(ツ)_/¯` in place of `\:shrug:`. Use `\argdot` or
+  `\bulletoperator` for the bullet operator `∙`. The `\bullet` alias expands
+  to `•`.
+- Grouped AutoKey assets under `icons/`, `snippets/`, and `scripts/` in the
+  build and installed collection. Any snippet can opt into an individual
+  installation prompt with `manual_install = true`.
+- Moved text snippets to `data/snippets/` and added a shared TOML snippet schema.
+  Moved generated Unicode and LaTeX tables to `data/reference/`.
+- Improved AutoKey diagnostics. `--verbose` shows skipped characters and
+  duplicate abbreviations with TSV filenames and line numbers. `--debug`
+  shows the full build trace.
+- Updated the font guide and added a standalone [Unicode font demo](docs/demo.md).
+
+[Compare v0.2.0 and v0.2.1](https://github.com/randolf-scholz/autokey_julia_unicode/compare/v0.2.0...v0.2.1)
+
+## 0.2.0 (2026-11-19)
 
 - Updated installation requirements to AutoKey ≥0.96.0 and Python ≥3.12.3.
   Renamed `install.py` to `src/install_autokey.py` and added `just install`.
