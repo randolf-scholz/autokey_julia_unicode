@@ -16,7 +16,38 @@ else:
 
 ICONS_DIR = PROJECT_DIR / "data" / "icons"
 DOCS_DIR = PROJECT_DIR / "docs"
-CHART_BLOCKS = 10
+CHART_REQUIRED_BLOCKS = frozenset(
+    {
+        0x0080,  # Latin-1 Supplement
+        0x0300,  # Combining Diacritical Marks
+        0x0370,  # Greek and Coptic
+        0x2000,  # General Punctuation
+        0x2070,  # Superscripts and Subscripts
+        0x20D0,  # Combining Diacritical Marks for Symbols
+        0x2100,  # Letterlike Symbols
+        0x2150,  # Number Forms
+        0x2190,  # Arrows
+        0x2200,  # Mathematical Operators
+        0x2300,  # Miscellaneous Technical
+        0x2460,  # Enclosed Alphanumerics
+        0x25A0,  # Geometric Shapes
+        0x2600,  # Miscellaneous Symbols
+        0x2700,  # Dingbats
+        0x27C0,  # Miscellaneous Mathematical Symbols-A
+        0x27F0,  # Supplemental Arrows-A
+        0x2900,  # Supplemental Arrows-B
+        0x2980,  # Miscellaneous Mathematical Symbols-B
+        0x2A00,  # Supplemental Mathematical Operators
+        0x2B00,  # Miscellaneous Symbols and Arrows
+        0xFE50,  # Small Form Variants
+        0xFF00,  # Halfwidth and Fullwidth Forms
+        0x1D400,  # Mathematical Alphanumeric Symbols
+        0x1F300,  # Miscellaneous Symbols and Pictographs
+        0x1F600,  # Emoticons
+        0x1F900,  # Supplemental Symbols and Pictographs
+        0x1FA70,  # Symbols and Pictographs Extended-A
+    }
+)
 
 
 class BlockCoverage(NamedTuple):
@@ -84,14 +115,15 @@ def summarize_coverage(
 
 
 def render_chart(coverage: list[BlockCoverage]) -> str:
-    """Render a compact SVG chart for the blocks with the most covered characters."""
+    """Render an SVG chart of the selected blocks."""
     total = sum(row.covered for row in coverage)
     summary = f"{total:,} unique code points across {len(coverage):,} blocks"
-    most_covered = sorted(coverage, key=lambda row: (-row.covered, row.block.start))[
-        :CHART_BLOCKS
-    ]
-    rows = sorted(most_covered, key=lambda row: row.block.start)
-    height = 50 + 27 * len(rows)
+    rows = sorted(
+        (row for row in coverage if row.block.start in CHART_REQUIRED_BLOCKS),
+        key=lambda row: row.block.start,
+    )
+    remaining_blocks = len(coverage) - len(rows)
+    height = 50 + 27 * len(rows) + (24 if remaining_blocks else 0)
     lines = [
         (
             '<svg xmlns="http://www.w3.org/2000/svg" width="800" '
@@ -146,6 +178,20 @@ def render_chart(coverage: list[BlockCoverage]) -> str:
                 (
                     f'    <text x="780" y="{y}" text-anchor="end">'
                     f"{row.covered:,} / {row.assigned:,}</text>"
+                ),
+            ]
+        )
+    if remaining_blocks:
+        remaining_symbols = total - sum(row.covered for row in rows)
+        symbol_label = "symbol" if remaining_symbols == 1 else "symbols"
+        block_label = "block" if remaining_blocks == 1 else "blocks"
+        lines.extend(
+            [
+                (f'    <path d="M20 {height - 36}H780" stroke="#cbd5e1" fill="none"/>'),
+                (
+                    f'    <text x="20" y="{height - 17}" fill="#475569">'
+                    f"Plus {remaining_symbols:,} additional {symbol_label} from "
+                    f"{remaining_blocks:,} other {block_label}</text>"
                 ),
             ]
         )

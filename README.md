@@ -46,9 +46,9 @@ See the [technical installation guide](docs/installation.md) for options, build 
 
 ## Abbreviation coverage
 
-The chart gives the total number of unique code points with an abbreviation in the bundled Julia and custom tables and shows the ten blocks with the most coverage by character count. Rows follow Unicode range order, and bar lengths show the share of assigned characters covered.
+The chart gives the total number of unique code points with an abbreviation in the bundled Julia and custom tables. It shows coverage for selected blocks in Unicode range order. Bar lengths show the share of assigned characters covered.
 
-![Total abbreviated code points and coverage of the ten blocks with the most abbreviated characters](docs/unicode-coverage.svg)
+![Total abbreviated code points and coverage for selected Unicode blocks](docs/unicode-coverage.svg)
 
 The [full block report](docs/unicode-coverage.tsv) lists every block with at least one abbreviation. Run `just coverage` to refresh both reports, or `just coverage --block "Mathematical Operators"` to see aliases and gaps for a block.
 

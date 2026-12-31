@@ -76,6 +76,7 @@ def test_reports_are_deterministic(tmp_path):
     )
     assert first_chart.index(b"[2200-22FF]") < first_chart.index(b"[FF00-FFEF]")
     assert b"8 unique code points across 2 blocks" in first_chart
+    assert b"additional symbols" not in first_chart
     assert b"Test &amp; Symbols" in first_chart
     assert b'width="198.000"' in first_chart
 
@@ -89,3 +90,20 @@ def test_chart_colors_at_coverage_thresholds(covered, color):
     chart = render_chart([BlockCoverage(block, covered=covered, assigned=100)])
 
     assert f'fill="{color}"' in chart
+
+
+def test_chart_shows_only_selected_blocks_in_range_order():
+    punctuation = UnicodeBlock("General Punctuation", 0x2000, 0x206F)
+    number_forms = UnicodeBlock("Number Forms", 0x2150, 0x218F)
+    box_drawing = UnicodeBlock("Box Drawing", 0x2500, 0x257F)
+    chart = render_chart(
+        [
+            BlockCoverage(number_forms, covered=49, assigned=60),
+            BlockCoverage(box_drawing, covered=60, assigned=128),
+            BlockCoverage(punctuation, covered=43, assigned=111),
+        ]
+    )
+
+    assert chart.index("[2000-206F]") < chart.index("[2150-218F]")
+    assert "[2500-257F]" not in chart
+    assert "Plus 60 additional symbols from 1 other block" in chart
