@@ -1,0 +1,3 @@
+description = "RNG (Random Number Generator)"
+triggers = ['\RNG', '\rng']
+payload = "𝚁𝙽𝙶"
