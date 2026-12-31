@@ -2,7 +2,7 @@
 
 [Contributing](CONTRIBUTING.md) | [License](LICENSE) | [Changelog](CHANGELOG.md)
 
-[Usage](#usage) | [Requirements](#requirements) | [Installation](#installation) | [Features](#features) | [Choosing a font](#choosing-a-font) | [Known Issues](#known-issues--limitations) | [References](#references)
+[Usage](#usage) | [Requirements](#requirements) | [Installation](#installation) | [Features](#features) | [Abbreviation coverage](#abbreviation-coverage) | [Choosing a font](#choosing-a-font) | [Known Issues](#known-issues--limitations) | [References](#references)
 
 ![demo](demo.gif)
 
@@ -43,6 +43,14 @@ the entire extension directory; keep personal phrases and scripts outside that d
 ### Installation details
 
 See the [technical installation guide](docs/installation.md) for options, build behavior, and updating the bundled data.
+
+## Abbreviation coverage
+
+The chart gives the total number of unique code points with an abbreviation in the bundled Julia and custom tables and shows the ten blocks with the most coverage by character count. Rows follow Unicode range order, and bar lengths show the share of assigned characters covered.
+
+![Total abbreviated code points and coverage of the ten blocks with the most abbreviated characters](docs/unicode-coverage.svg)
+
+The [full block report](docs/unicode-coverage.tsv) lists every block with at least one abbreviation. Run `just coverage` to refresh both reports, or `just coverage --block "Mathematical Operators"` to see aliases and gaps for a block.
 
 ## Choosing a font
 
