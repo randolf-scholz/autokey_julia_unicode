@@ -46,8 +46,6 @@ See the [technical installation guide](docs/installation.md) for options, build 
 
 ## Abbreviation coverage
 
-The chart gives the total number of unique code points with an abbreviation in the bundled Julia and custom tables. It shows coverage for selected blocks in Unicode range order. Bar lengths show the share of assigned characters covered.
-
 ![Total abbreviated code points and coverage for selected Unicode blocks](docs/unicode-coverage.svg)
 
 The [full block report](docs/unicode-coverage.tsv) lists every block with at least one abbreviation. Run `just coverage` to refresh both reports, or `just coverage --block "Mathematical Operators"` to see aliases and gaps for a block.
@@ -178,8 +176,7 @@ Note: Generally here not all characters are available:
 
 ### Overleaf Compatibility
 
-If you intend to use <https://overleaf.com>, this platform only supports the first 65536 Unicode characters
-([details](https://www.overleaf.com/learn/how-to/What_file_encodings_and_line_endings_should_I_use%3F#Invalid/Unsupported_Characters)).
+If you intend to use <https://overleaf.com>, this platform only supports the first 65536 Unicode characters ([details](https://www.overleaf.com/learn/how-to/What_file_encodings_and_line_endings_should_I_use%3F#Invalid/Unsupported_Characters)).
 
 This is called the "basic plane", which includes for instance the Greek letters 𝛼, 𝛽, 𝛾, but not any characters from the
 "supplementary planes", such as
