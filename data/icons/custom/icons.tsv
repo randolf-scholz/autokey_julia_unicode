@@ -8,7 +8,7 @@ U+03BF	ο	\omicron	Greek Small Letter Omicron	o
 U+1AB2	᪲	\^oo, \^infty	Combining Infinity
 U+21AF	↯	\downzigarrow, \contradiction	Downwards Zigzag Arrow
 U+2206	∆	\increment, \inc	Increment	Δ
-U+2219	∙	\bullet	Bullet Operator
+U+2219	∙	\argdot, \bulletoperator	Bullet Operator
 U+2227	∧	\and	Logical And
 U+2228	∨	\or	Logical Or
 U+2254	≔	\:=, \coloneq, \coloneqq	Colon Equals	=
