@@ -2,8 +2,8 @@
 # See https://prek.j178.dev for more information.
 #:schema https://www.schemastore.org/prek.json
 
-exclude = '\.idea/|\.vscode/|third_party/'
-minimum_prek_version = "0.5.10"
+exclude = "third_party/"
+minimum_prek_version = "0.6.2"
 fail_fast = false
 update.cooldown_days = 7
 default_language_version = { python = "3.15", node = "lts" }
@@ -47,7 +47,7 @@ hooks = [
 
 [[repos]]
 repo = "https://github.com/tombi-toml/tombi-pre-commit"
-rev = "v1.11.2"
+rev = "v1.12.5"
 hooks = [
     { id = "tombi-format", args = ["--offline"] },
     { id = "tombi-lint", args = ["--offline"] },
@@ -55,7 +55,7 @@ hooks = [
 
 [[repos]]
 repo = "https://github.com/astral-sh/ruff-pre-commit"
-rev = "v0.17.4"
+rev = "v0.17.8"
 hooks = [
     {
         id = "ruff-check",
@@ -69,7 +69,7 @@ hooks = [
 
 [[repos]]
 repo = "https://github.com/igorshubovych/markdownlint-cli"
-rev = "v0.50.0"
+rev = "v0.50.1"
 hooks = [
     {
         id = "markdownlint",
@@ -79,7 +79,7 @@ hooks = [
 
 [[repos]]
 repo = "https://github.com/koalaman/shellcheck-precommit"
-rev = "v0.11.0"
+rev = "v0.12.0"
 hooks = [
     {
         id = "shellcheck",
@@ -89,7 +89,7 @@ hooks = [
 
 [[repos]]
 repo = "https://github.com/biomejs/pre-commit"
-rev = "v2.6.6"
+rev = "v2.6.12"
 hooks = [
     {
         id = "biome-format",
