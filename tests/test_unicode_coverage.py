@@ -1,10 +1,12 @@
 """Verify that abbreviation coverage counts assigned single-character replacements."""
 
+import pytest
 from src.import_ucd import UnicodeBlock
 from src.unicode_coverage import (
     BlockCoverage,
     read_aliases,
     read_assigned_points,
+    render_chart,
     summarize_coverage,
     write_reports,
 )
@@ -76,3 +78,14 @@ def test_reports_are_deterministic(tmp_path):
     assert b"8 unique code points across 2 blocks" in first_chart
     assert b"Test &amp; Symbols" in first_chart
     assert b'width="198.000"' in first_chart
+
+
+@pytest.mark.parametrize(
+    ("covered", "color"),
+    [(49, "#ad7d00"), (50, "#0369a1"), (99, "#0369a1"), (100, "#15803d")],
+)
+def test_chart_colors_at_coverage_thresholds(covered, color):
+    block = UnicodeBlock("Test Symbols", 0x2200, 0x22FF)
+    chart = render_chart([BlockCoverage(block, covered=covered, assigned=100)])
+
+    assert f'fill="{color}"' in chart

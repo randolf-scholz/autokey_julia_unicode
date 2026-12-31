@@ -17,17 +17,17 @@
     <text x="20" y="76" font-family="monospace" font-size="12" fill="#475569">[2200-22FF]</text>
     <text x="137" y="76">Mathematical Operators</text>
     <rect x="407" y="65" width="264" height="12" rx="3" fill="#dbe4ed"/>
-    <rect x="407" y="65" width="264.000" height="12" rx="3" fill="#0369a1"/>
+    <rect x="407" y="65" width="264.000" height="12" rx="3" fill="#15803d"/>
     <text x="780" y="76" text-anchor="end">256 / 256</text>
     <text x="20" y="103" font-family="monospace" font-size="12" fill="#475569">[2460-24FF]</text>
     <text x="137" y="103">Enclosed Alphanumerics</text>
     <rect x="407" y="92" width="264" height="12" rx="3" fill="#dbe4ed"/>
-    <rect x="407" y="92" width="264.000" height="12" rx="3" fill="#0369a1"/>
+    <rect x="407" y="92" width="264.000" height="12" rx="3" fill="#15803d"/>
     <text x="780" y="103" text-anchor="end">160 / 160</text>
     <text x="20" y="130" font-family="monospace" font-size="12" fill="#475569">[25A0-25FF]</text>
     <text x="137" y="130">Geometric Shapes</text>
     <rect x="407" y="119" width="264" height="12" rx="3" fill="#dbe4ed"/>
-    <rect x="407" y="119" width="264.000" height="12" rx="3" fill="#0369a1"/>
+    <rect x="407" y="119" width="264.000" height="12" rx="3" fill="#15803d"/>
     <text x="780" y="130" text-anchor="end">96 / 96</text>
     <text x="20" y="157" font-family="monospace" font-size="12" fill="#475569">[2A00-2AFF]</text>
     <text x="137" y="157">Supplemental Mathematical Operators</text>
@@ -37,7 +37,7 @@
     <text x="20" y="184" font-family="monospace" font-size="12" fill="#475569">[FF00-FFEF]</text>
     <text x="137" y="184">Halfwidth and Fullwidth Forms</text>
     <rect x="407" y="173" width="264" height="12" rx="3" fill="#dbe4ed"/>
-    <rect x="407" y="173" width="112.640" height="12" rx="3" fill="#0369a1"/>
+    <rect x="407" y="173" width="112.640" height="12" rx="3" fill="#ad7d00"/>
     <text x="780" y="184" text-anchor="end">96 / 225</text>
     <text x="20" y="211" font-family="monospace" font-size="12" fill="#475569">[1D400-1D7FF]</text>
     <text x="137" y="211">Mathematical Alphanumeric Symbols</text>

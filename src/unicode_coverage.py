@@ -121,6 +121,12 @@ def render_chart(coverage: list[BlockCoverage]) -> str:
     for index, row in enumerate(rows):
         y = 49 + 27 * index
         fill_width = 264 * row.fraction
+        if row.covered == row.assigned:
+            fill_color = "#15803d"
+        elif row.fraction < 0.5:
+            fill_color = "#ad7d00"
+        else:
+            fill_color = "#0369a1"
         block_range = f"[{row.block.start:04X}-{row.block.end:04X}]"
         lines.extend(
             [
@@ -135,7 +141,7 @@ def render_chart(coverage: list[BlockCoverage]) -> str:
                 ),
                 (
                     f'    <rect x="407" y="{y - 11}" width="{fill_width:.3f}" '
-                    'height="12" rx="3" fill="#0369a1"/>'
+                    f'height="12" rx="3" fill="{fill_color}"/>'
                 ),
                 (
                     f'    <text x="780" y="{y}" text-anchor="end">'
