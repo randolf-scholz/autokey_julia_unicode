@@ -1,3 +1,6 @@
 [submodule "third_party/latex-unicode"]
 	path = third_party/latex-unicode
 	url = https://github.com/randolf-scholz/latex-unicode.git
+[submodule "third_party/latex-mathoperators"]
+	path = third_party/latex-mathoperators
+	url = https://github.com/randolf-scholz/latex-mathoperators.git
